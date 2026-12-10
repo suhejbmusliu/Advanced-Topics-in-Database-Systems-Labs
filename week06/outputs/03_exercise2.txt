@@ -1,0 +1,75 @@
+===== Part B: STUDENT (6 attributes, 6 queries, 3 sites) =====
+
+Attributes: A1 name, A2 email, A3 gpa, A4 credits, A5 tuition, A6 balance
+Sites: Registry, Finance, Web portal
+
+Total access frequency per query:
+   Q1: 10 + 5 + 60 =  75   uses A1, A2
+   Q2: 40 + 0 + 10 =  50   uses A3, A4
+   Q3: 0 + 50 + 5 =  55   uses A5, A6
+   Q4: 25 + 0 + 5 =  30   uses A1, A3, A4
+   Q5: 0 + 30 + 0 =  30   uses A1, A5, A6
+   Q6: 0 + 8 + 2 =  10   uses A2, A6
+
+Attribute affinity matrix AA:
+           A1     A2     A3     A4     A5     A6
+    A1    135     75     30     30     30     30
+    A2     75     85      0      0      0     10
+    A3     30      0     80     80      0      0
+    A4     30      0     80     80      0      0
+    A5     30      0      0      0     85     85
+    A6     30     10      0      0     85     95
+
+Bond energy algorithm (start with the first two columns; ties: leftmost slot):
+Place A3:
+   cont(A0, A3, A1) =    17,700
+   cont(A1, A3, A2) =   -11,400
+   cont(A2, A3, A7) =     4,500
+   -> order A3 A1 A2
+Place A4:
+   cont(A0, A4, A3) =    27,400
+   cont(A3, A4, A1) =    27,400
+   cont(A1, A4, A2) =   -11,400
+   cont(A2, A4, A7) =     4,500
+   -> order A4 A3 A1 A2
+Place A5:
+   cont(A0, A5, A4) =     1,800
+   cont(A4, A5, A3) =   -23,800
+   cont(A3, A5, A1) =     2,400
+   cont(A1, A5, A2) =    -9,100
+   cont(A2, A5, A7) =     6,200
+   -> order A4 A3 A1 A2 A5
+Place A6:
+   cont(A0, A6, A4) =     1,800
+   cont(A4, A6, A3) =   -23,800
+   cont(A3, A6, A1) =     4,500
+   cont(A1, A6, A2) =    -5,100
+   cont(A2, A6, A5) =    34,300
+   cont(A5, A6, A7) =    32,400
+   -> order A4 A3 A1 A2 A6 A5
+
+Clustered affinity matrix CA:
+           A4     A3     A1     A2     A6     A5
+    A4     80     80     30      0      0      0
+    A3     80     80     30      0      0      0
+    A1     30     30    135     75     30     30
+    A2      0      0     75     85     10      0
+    A6      0      0     30     10     95     85
+    A5      0      0     30      0     85     85
+
+Global affinity measure AM: original order 99,700   BEA order 119,200
+
+Split points  z = CTQ*CBQ - COQ^2:
+   {A4} | {A3,A1,A2,A6,A5}:  CTQ=  0 CBQ=170 COQ= 80  z=  -6,400
+   {A4,A3} | {A1,A2,A6,A5}:  CTQ= 50 CBQ=170 COQ= 30  z=   7,600
+   {A4,A3,A1} | {A2,A6,A5}:  CTQ= 80 CBQ= 65 COQ=105  z=  -5,825
+   {A4,A3,A1,A2} | {A6,A5}:  CTQ=155 CBQ= 55 COQ= 40  z=   6,925
+   {A4,A3,A1,A2,A6} | {A5}:  CTQ=165 CBQ=  0 COQ= 85  z=  -7,225
+
+Best cut: {A4, A3} | {A1, A2, A6, A5}  (z = 7,600)
+Best cut with rotation: {A4, A3} | {A1, A2, A6, A5}  (z = 7,600, rotation 0)
+
+Next (Part B): cut the larger block again, using only the queries that lie inside it.
+Hint:  usage2 = queries_inside(EXERCISE2['usage'], block)
+       freq2 = {q: EXERCISE2['freq'][q] for q in usage2}
+       split_scores(block, usage2, freq2)

@@ -1,0 +1,12 @@
+collecting ... collected 8 items
+
+test_bea.py::test_affinity_matrix PASSED                                 [ 12%]
+test_bea.py::test_bonds PASSED                                           [ 25%]
+test_bea.py::test_placing_a3 PASSED                                      [ 37%]
+test_bea.py::test_placing_a4 PASSED                                      [ 50%]
+test_bea.py::test_order PASSED                                           [ 62%]
+test_bea.py::test_split_scores PASSED                                    [ 75%]
+test_bea.py::test_best_split PASSED                                      [ 87%]
+test_bea.py::test_rotation_finds_middle_cluster PASSED                   [100%]
+
+============================== 8 passed in 0.02s ==============================

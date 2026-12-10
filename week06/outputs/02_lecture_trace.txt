@@ -1,0 +1,46 @@
+===== Lecture example (4 attributes, 4 queries, 3 sites) =====
+
+Sites: S1, S2, S3
+
+Total access frequency per query:
+   Q1: 15 + 20 + 10 =  45   uses A1, A3
+   Q2: 5 + 0 + 0 =   5   uses A2, A3
+   Q3: 25 + 25 + 25 =  75   uses A2, A4
+   Q4: 3 + 0 + 0 =   3   uses A3, A4
+
+Attribute affinity matrix AA:
+           A1     A2     A3     A4
+    A1     45      0     45      0
+    A2      0     80      5     75
+    A3     45      5     53      3
+    A4      0     75      3     78
+
+Bond energy algorithm (start with the first two columns; ties: leftmost slot):
+Place A3:
+   cont(A0, A3, A1) =     8,820
+   cont(A1, A3, A2) =    10,150
+   cont(A2, A3, A5) =     1,780
+   -> order A1 A3 A2
+Place A4:
+   cont(A0, A4, A1) =       270
+   cont(A1, A4, A3) =    -7,014
+   cont(A3, A4, A2) =    23,486
+   cont(A2, A4, A5) =    23,730
+   -> order A1 A3 A2 A4
+
+Clustered affinity matrix CA:
+           A1     A3     A2     A4
+    A1     45     45      0      0
+    A3     45     53      5      3
+    A2      0      5     80     75
+    A4      0      3     75     78
+
+Global affinity measure AM: original order 3,766   BEA order 34,330
+
+Split points  z = CTQ*CBQ - COQ^2:
+   {A1} | {A3,A2,A4}:  CTQ=  0 CBQ= 83 COQ= 45  z=  -2,025
+   {A1,A3} | {A2,A4}:  CTQ= 45 CBQ= 75 COQ=  8  z=   3,311
+   {A1,A3,A2} | {A4}:  CTQ= 50 CBQ=  0 COQ= 78  z=  -6,084
+
+Best cut: {A1, A3} | {A2, A4}  (z = 3,311)
+Best cut with rotation: {A1, A3} | {A2, A4}  (z = 3,311, rotation 0)

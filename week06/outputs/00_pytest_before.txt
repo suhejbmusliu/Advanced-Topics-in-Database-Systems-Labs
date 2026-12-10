@@ -1,0 +1,11 @@
+bea_starter.py:111: NotImplementedError
+=========================== short test summary info ===========================
+FAILED test_bea.py::test_affinity_matrix - NotImplementedError
+FAILED test_bea.py::test_bonds - NotImplementedError
+FAILED test_bea.py::test_placing_a3 - NotImplementedError
+FAILED test_bea.py::test_placing_a4 - NotImplementedError
+FAILED test_bea.py::test_order - NotImplementedError
+FAILED test_bea.py::test_split_scores - NotImplementedError
+FAILED test_bea.py::test_best_split - NotImplementedError
+FAILED test_bea.py::test_rotation_finds_middle_cluster - NotImplementedError
+8 failed in 0.16s

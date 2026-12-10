@@ -1,0 +1,58 @@
+psql:/kit/labs/week06/sql/vertical.sql:12: NOTICE:  table "student" does not exist, skipping
+psql:/kit/labs/week06/sql/vertical.sql:12: NOTICE:  table "student_f1" does not exist, skipping
+psql:/kit/labs/week06/sql/vertical.sql:12: NOTICE:  table "student_f2" does not exist, skipping
+psql:/kit/labs/week06/sql/vertical.sql:12: NOTICE:  table "student_f3" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+INSERT 0 5
+SELECT 5
+SELECT 5
+SELECT 5
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+=== Fragment F3 (Finance) – Finance queries never touch the other columns
+ sid | tuition | balance 
+-----+---------+---------
+   2 | 4800.00 | 1200.00
+   4 | 2400.00 |  600.00
+   5 | 4800.00 | 4800.00
+(3 rows)
+
+=== Reconstruction: STUDENT = F1 ⋈ F2 ⋈ F3 on the key
+CREATE VIEW
+ sid |    name     |    email     | gpa  | credits | tuition | balance 
+-----+-------------+--------------+------+---------+---------+---------
+   1 | Ana Petrova | ana@uni.edu  | 3.70 |      96 | 4800.00 |    0.00
+   2 | Ben Osei    | ben@uni.edu  | 2.90 |      60 | 4800.00 | 1200.00
+   3 | Chen Li     | chen@uni.edu | 3.95 |     120 | 4800.00 |    0.00
+   4 | Dina Haddad | dina@uni.edu | 3.20 |      45 | 2400.00 |  600.00
+   5 | Emre Kaya   | emre@uni.edu |      |       0 | 4800.00 | 4800.00
+(5 rows)
+
+=== Lossless check: both differences must be 0 (EXCEPT treats two NULLs as equal, so the missing GPA compares correctly)
+ missing | extra 
+---------+-------
+       0 |     0
+(1 row)
+
+=== Completeness: every non-key column is in some fragment
+ column_name 
+-------------
+(0 rows)
+
+=== Disjointness: no non-key column in two fragments (expect 0 rows)
+ column_name | count 
+-------------+-------
+(0 rows)
+
+=== Cost of a query that spans fragments (Q5 invoice: name + tuition + balance needs F2 ⋈ F3)
+              QUERY PLAN               
+---------------------------------------
+ Hash Join
+   Hash Cond: (f2.sid = f3.sid)
+   ->  Seq Scan on student_f2 f2
+   ->  Hash
+         ->  Seq Scan on student_f3 f3
+(5 rows)
+

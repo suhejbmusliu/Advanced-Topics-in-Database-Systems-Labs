@@ -1,0 +1,23 @@
+BEA order: A4 A3 A1 A2 A6 A5 = credits, gpa, name, email, balance, tuition
+
+First cut: {A4 credits, A3 gpa} | {A1 name, A2 email, A6 balance, A5 tuition}  (z = 7,600)
+First cut with rotation: {A4 credits, A3 gpa} | {A1 name, A2 email, A6 balance, A5 tuition}  (z = 7,600, rotation 0)
+
+Second cut inside the larger block {A1 name, A2 email, A6 balance, A5 tuition}
+Queries that lie inside it: Q1 (10+5+60 = 75), Q3 (0+50+5 = 55), Q5 (0+30+0 = 30), Q6 (0+8+2 = 10)
+   {A1} | {A2,A6,A5}:  CTQ=  0 CBQ= 65 COQ=105  z= -11,025
+   {A1,A2} | {A6,A5}:  CTQ= 75 CBQ= 55 COQ= 40  z=   2,525
+   {A1,A2,A6} | {A5}:  CTQ= 85 CBQ=  0 COQ= 85  z=  -7,225
+Best second cut: {A1 name, A2 email} | {A6 balance, A5 tuition}  (z = 2,525)  -> z > 0: cut again
+Best second cut with rotation: {A1 name, A2 email} | {A6 balance, A5 tuition}  (z = 2,525, rotation 0)
+
+Allocation: per site, the accesses of the queries a fragment answers ON ITS OWN
+  F1 {A1 name, A2 email} + sid: answers Q1;  Registry 10 / Finance 5 / Web portal 60  -> Web portal
+  F2 {A4 credits, A3 gpa} + sid: answers Q2;  Registry 40 / Finance 0 / Web portal 10  -> Registry
+  F3 {A6 balance, A5 tuition} + sid: answers Q3;  Registry 0 / Finance 50 / Web portal 5  -> Finance
+
+Queries that still need a join of two or more fragments:
+  Q4 uses name, gpa, credits: needs F1 ⋈ F2, 30 accesses per hour (Registry 25 / Finance 0 / Web portal 5)
+  Q5 uses name, tuition, balance: needs F1 ⋈ F3, 30 accesses per hour (Registry 0 / Finance 30 / Web portal 0)
+  Q6 uses email, balance: needs F1 ⋈ F3, 10 accesses per hour (Registry 0 / Finance 8 / Web portal 2)
+  total: 70 of 250 accesses per hour need a join
