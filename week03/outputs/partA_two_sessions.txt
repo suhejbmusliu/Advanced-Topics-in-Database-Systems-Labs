@@ -1,0 +1,247 @@
+
+=== E1 Deadlock [READ COMMITTED, the default] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 928, session B = backend pid 929
+  [A] step 1: BEGIN
+        -> BEGIN
+  [B] step 1: BEGIN
+        -> BEGIN
+  [A] step 2: UPDATE acc SET bal = bal - 10 WHERE id = 1
+        -> UPDATE 1
+  [B] step 3: UPDATE acc SET bal = bal - 10 WHERE id = 2
+        -> UPDATE 1
+  [A] step 4: UPDATE acc SET bal = bal + 10 WHERE id = 2
+        -> ... waiting (blocked by a lock)
+  [A] step 4: UPDATE acc SET bal = bal + 10 WHERE id = 2
+        -> ERROR:  deadlock detected
+        DETAIL: Process 928 waits for ShareLock on transaction 4854; blocked by process 929.
+Process 929 waits for ShareLock on transaction 4853; blocked by process 928.
+        HINT:   See server log for query details.
+        CONTEXT: while updating tuple (0,2) in relation "acc"
+        SQLSTATE: 40P01
+  [B] step 5: UPDATE acc SET bal = bal + 10 WHERE id = 1
+        -> UPDATE 1
+  [A] step 6: ROLLBACK
+        -> ROLLBACK
+  [B] step 6: COMMIT
+        -> COMMIT
+  final: [(1, 110), (2, 90)]
+
+=== E2 Non-repeatable read [READ COMMITTED] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 942, session B = backend pid 943
+  [A] step 1: BEGIN ISOLATION LEVEL READ COMMITTED
+        -> BEGIN
+  [A] step 2: SELECT bal FROM acc WHERE id = 1
+        -> [(100,)]
+  [B] step 3: UPDATE acc SET bal = 500 WHERE id = 1
+        -> UPDATE 1
+  [A] step 4: SELECT bal FROM acc WHERE id = 1
+        -> [(500,)]
+  [A] step 5: COMMIT
+        -> COMMIT
+  final: [(1, 500), (2, 100)]
+
+=== E2 Non-repeatable read [REPEATABLE READ] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 955, session B = backend pid 956
+  [A] step 1: BEGIN ISOLATION LEVEL REPEATABLE READ
+        -> BEGIN
+  [A] step 2: SELECT bal FROM acc WHERE id = 1
+        -> [(100,)]
+  [B] step 3: UPDATE acc SET bal = 500 WHERE id = 1
+        -> UPDATE 1
+  [A] step 4: SELECT bal FROM acc WHERE id = 1
+        -> [(100,)]
+  [A] step 5: COMMIT
+        -> COMMIT
+  final: [(1, 500), (2, 100)]
+
+=== E3 Lost update (the app computes 100 + 50) [READ COMMITTED] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 960, session B = backend pid 961
+  [A] step 1: BEGIN ISOLATION LEVEL READ COMMITTED
+        -> BEGIN
+  [B] step 1: BEGIN ISOLATION LEVEL READ COMMITTED
+        -> BEGIN
+  [A] step 2: SELECT bal FROM acc WHERE id = 1
+        -> [(100,)]
+  [B] step 3: SELECT bal FROM acc WHERE id = 1
+        -> [(100,)]
+  [A] step 4: UPDATE acc SET bal = 150 WHERE id = 1
+        -> UPDATE 1
+  [A] step 5: COMMIT
+        -> COMMIT
+  [B] step 6: UPDATE acc SET bal = 150 WHERE id = 1
+        -> UPDATE 1
+  [B] step 7: COMMIT
+        -> COMMIT
+  [A] step 8: SELECT bal FROM acc WHERE id = 1
+        -> [(150,)]
+  final: [(1, 150), (2, 100)]
+
+=== E3 Lost update (the app computes 100 + 50) [REPEATABLE READ] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 974, session B = backend pid 975
+  [A] step 1: BEGIN ISOLATION LEVEL REPEATABLE READ
+        -> BEGIN
+  [B] step 1: BEGIN ISOLATION LEVEL REPEATABLE READ
+        -> BEGIN
+  [A] step 2: SELECT bal FROM acc WHERE id = 1
+        -> [(100,)]
+  [B] step 3: SELECT bal FROM acc WHERE id = 1
+        -> [(100,)]
+  [A] step 4: UPDATE acc SET bal = 150 WHERE id = 1
+        -> UPDATE 1
+  [A] step 5: COMMIT
+        -> COMMIT
+  [B] step 6: UPDATE acc SET bal = 150 WHERE id = 1
+        -> ERROR:  could not serialize access due to concurrent update
+        SQLSTATE: 40001
+  [B] step 7: COMMIT
+        -> ROLLBACK
+  [A] step 8: SELECT bal FROM acc WHERE id = 1
+        -> [(150,)]
+  final: [(1, 150), (2, 100)]
+
+=== E3 fix 1: atomic UPDATE bal = bal + 50 [READ COMMITTED, the default] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 987, session B = backend pid 988
+  [A] step 1: BEGIN
+        -> BEGIN
+  [B] step 1: BEGIN
+        -> BEGIN
+  [A] step 4: UPDATE acc SET bal = bal + 50 WHERE id = 1
+        -> UPDATE 1
+  [B] step 6: UPDATE acc SET bal = bal + 50 WHERE id = 1
+        -> ... waiting (blocked by a lock)
+  [B] step 6: UPDATE acc SET bal = bal + 50 WHERE id = 1
+        -> UPDATE 1
+  [A] step 5: COMMIT
+        -> COMMIT
+  [B] step 7: COMMIT
+        -> COMMIT
+  [A] step 8: SELECT bal FROM acc WHERE id = 1
+        -> [(200,)]
+  final: [(1, 200), (2, 100)]
+
+=== E3 fix 2: SELECT ... FOR UPDATE [READ COMMITTED, the default] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 1000, session B = backend pid 1001
+  [A] step 1: BEGIN
+        -> BEGIN
+  [B] step 1: BEGIN
+        -> BEGIN
+  [A] step 2: SELECT bal FROM acc WHERE id = 1 FOR UPDATE
+        -> [(100,)]
+  [B] step 3: SELECT bal FROM acc WHERE id = 1 FOR UPDATE
+        -> ... waiting (blocked by a lock)
+  [A] step 4: UPDATE acc SET bal = 150 WHERE id = 1
+        -> UPDATE 1
+  [A] step 5: COMMIT
+        -> COMMIT
+  [B] step 3: SELECT bal FROM acc WHERE id = 1 FOR UPDATE
+        -> [(150,)]
+  [B] step 6: UPDATE acc SET bal = 200 WHERE id = 1   -- B read 150, writes 150 + 50
+        -> UPDATE 1
+  [B] step 7: COMMIT
+        -> COMMIT
+  [A] step 8: SELECT bal FROM acc WHERE id = 1
+        -> [(200,)]
+  final: [(1, 200), (2, 100)]
+
+=== E4 Phantom [READ COMMITTED] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 1014, session B = backend pid 1015
+  [A] step 1: BEGIN ISOLATION LEVEL READ COMMITTED
+        -> BEGIN
+  [A] step 2: SELECT count(*) FROM acc WHERE bal >= 100
+        -> [(2,)]
+  [B] step 3: INSERT INTO acc VALUES (3, 300)
+        -> INSERT 0 1
+  [A] step 4: SELECT count(*) FROM acc WHERE bal >= 100
+        -> [(3,)]
+  [A] step 5: COMMIT
+        -> COMMIT
+  final: [(1, 100), (2, 100), (3, 300)]
+
+=== E4 Phantom [REPEATABLE READ] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 1019, session B = backend pid 1020
+  [A] step 1: BEGIN ISOLATION LEVEL REPEATABLE READ
+        -> BEGIN
+  [A] step 2: SELECT count(*) FROM acc WHERE bal >= 100
+        -> [(2,)]
+  [B] step 3: INSERT INTO acc VALUES (3, 300)
+        -> INSERT 0 1
+  [A] step 4: SELECT count(*) FROM acc WHERE bal >= 100
+        -> [(2,)]
+  [A] step 5: COMMIT
+        -> COMMIT
+  final: [(1, 100), (2, 100), (3, 300)]
+
+=== E5 Write skew (extension) [READ COMMITTED] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 1032, session B = backend pid 1033
+  [A] step 1: BEGIN ISOLATION LEVEL READ COMMITTED
+        -> BEGIN
+  [B] step 1: BEGIN ISOLATION LEVEL READ COMMITTED
+        -> BEGIN
+  [A] step 2: SELECT sum(bal) FROM acc
+        -> [(200,)]
+  [B] step 3: SELECT sum(bal) FROM acc
+        -> [(200,)]
+  [A] step 4: UPDATE acc SET bal = 0 WHERE id = 1
+        -> UPDATE 1
+  [B] step 5: UPDATE acc SET bal = 0 WHERE id = 2
+        -> UPDATE 1
+  [A] step 6: COMMIT
+        -> COMMIT
+  [B] step 7: COMMIT
+        -> COMMIT
+  final: [(1, 0), (2, 0)]
+
+=== E5 Write skew (extension) [REPEATABLE READ] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 1046, session B = backend pid 1047
+  [A] step 1: BEGIN ISOLATION LEVEL REPEATABLE READ
+        -> BEGIN
+  [B] step 1: BEGIN ISOLATION LEVEL REPEATABLE READ
+        -> BEGIN
+  [A] step 2: SELECT sum(bal) FROM acc
+        -> [(200,)]
+  [B] step 3: SELECT sum(bal) FROM acc
+        -> [(200,)]
+  [A] step 4: UPDATE acc SET bal = 0 WHERE id = 1
+        -> UPDATE 1
+  [B] step 5: UPDATE acc SET bal = 0 WHERE id = 2
+        -> UPDATE 1
+  [A] step 6: COMMIT
+        -> COMMIT
+  [B] step 7: COMMIT
+        -> COMMIT
+  final: [(1, 0), (2, 0)]
+
+=== E5 Write skew (extension) [SERIALIZABLE] ===
+  start: [(1, 100), (2, 100)]
+  session A = backend pid 1059, session B = backend pid 1060
+  [A] step 1: BEGIN ISOLATION LEVEL SERIALIZABLE
+        -> BEGIN
+  [B] step 1: BEGIN ISOLATION LEVEL SERIALIZABLE
+        -> BEGIN
+  [A] step 2: SELECT sum(bal) FROM acc
+        -> [(200,)]
+  [B] step 3: SELECT sum(bal) FROM acc
+        -> [(200,)]
+  [A] step 4: UPDATE acc SET bal = 0 WHERE id = 1
+        -> UPDATE 1
+  [B] step 5: UPDATE acc SET bal = 0 WHERE id = 2
+        -> UPDATE 1
+  [A] step 6: COMMIT
+        -> COMMIT
+  [B] step 7: COMMIT
+        -> ERROR:  could not serialize access due to read/write dependencies among transactions
+        DETAIL: Reason code: Canceled on identification as a pivot, during commit attempt.
+        HINT:   The transaction might succeed if retried.
+        SQLSTATE: 40001
+  final: [(1, 0), (2, 100)]

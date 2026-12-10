@@ -1,0 +1,88 @@
+
+=== E1 Deadlock [READ COMMITTED] ===
+  A: BEGIN                                                   -> BEGIN
+  B: BEGIN                                                   -> BEGIN
+  A: UPDATE acc SET bal = bal - 10 WHERE id = 1              -> UPDATE 1
+  B: UPDATE acc SET bal = bal - 10 WHERE id = 2              -> UPDATE 1
+  A: ... waiting (blocked by a lock)
+  B: UPDATE acc SET bal = bal + 10 WHERE id = 1              -> UPDATE 1
+  A: UPDATE acc SET bal = bal + 10 WHERE id = 2              -> ERROR: deadlock detected
+  A: COMMIT                                                  -> ROLLBACK
+  B: COMMIT                                                  -> COMMIT
+  final: [(1, 110), (2, 90)]
+
+=== E2 Non-repeatable read [READ COMMITTED] ===
+  A: BEGIN ISOLATION LEVEL READ COMMITTED                    -> BEGIN
+  A: SELECT bal FROM acc WHERE id = 1                        -> [(100,)]
+  B: UPDATE acc SET bal = 500 WHERE id = 1                   -> UPDATE 1
+  A: SELECT bal FROM acc WHERE id = 1                        -> [(500,)]
+  A: COMMIT                                                  -> COMMIT
+  final: [(1, 500), (2, 100)]
+
+=== E2 Non-repeatable read [REPEATABLE READ] ===
+  A: BEGIN ISOLATION LEVEL REPEATABLE READ                   -> BEGIN
+  A: SELECT bal FROM acc WHERE id = 1                        -> [(100,)]
+  B: UPDATE acc SET bal = 500 WHERE id = 1                   -> UPDATE 1
+  A: SELECT bal FROM acc WHERE id = 1                        -> [(100,)]
+  A: COMMIT                                                  -> COMMIT
+  final: [(1, 500), (2, 100)]
+
+=== E3 Lost update (app computes 100 + 50) [READ COMMITTED] ===
+  A: BEGIN ISOLATION LEVEL READ COMMITTED                    -> BEGIN
+  B: BEGIN ISOLATION LEVEL READ COMMITTED                    -> BEGIN
+  A: SELECT bal FROM acc WHERE id = 1                        -> [(100,)]
+  B: SELECT bal FROM acc WHERE id = 1                        -> [(100,)]
+  A: UPDATE acc SET bal = 150 WHERE id = 1                   -> UPDATE 1
+  A: COMMIT                                                  -> COMMIT
+  B: UPDATE acc SET bal = 150 WHERE id = 1                   -> UPDATE 1
+  B: COMMIT                                                  -> COMMIT
+  final: [(1, 150), (2, 100)]
+
+=== E3 Lost update (app computes 100 + 50) [REPEATABLE READ] ===
+  A: BEGIN ISOLATION LEVEL REPEATABLE READ                   -> BEGIN
+  B: BEGIN ISOLATION LEVEL REPEATABLE READ                   -> BEGIN
+  A: SELECT bal FROM acc WHERE id = 1                        -> [(100,)]
+  B: SELECT bal FROM acc WHERE id = 1                        -> [(100,)]
+  A: UPDATE acc SET bal = 150 WHERE id = 1                   -> UPDATE 1
+  A: COMMIT                                                  -> COMMIT
+  B: UPDATE acc SET bal = 150 WHERE id = 1                   -> ERROR: could not serialize access due to concurrent update
+  B: COMMIT                                                  -> ROLLBACK
+  final: [(1, 150), (2, 100)]
+
+=== E4 Phantom read [READ COMMITTED] ===
+  A: BEGIN ISOLATION LEVEL READ COMMITTED                    -> BEGIN
+  A: SELECT count(*) FROM acc WHERE bal >= 100               -> [(2,)]
+  B: INSERT INTO acc VALUES (3, 300)                         -> INSERT 0 1
+  A: SELECT count(*) FROM acc WHERE bal >= 100               -> [(3,)]
+  A: COMMIT                                                  -> COMMIT
+  final: [(1, 100), (2, 100), (3, 300)]
+
+=== E4 Phantom read [REPEATABLE READ] ===
+  A: BEGIN ISOLATION LEVEL REPEATABLE READ                   -> BEGIN
+  A: SELECT count(*) FROM acc WHERE bal >= 100               -> [(2,)]
+  B: INSERT INTO acc VALUES (3, 300)                         -> INSERT 0 1
+  A: SELECT count(*) FROM acc WHERE bal >= 100               -> [(2,)]
+  A: COMMIT                                                  -> COMMIT
+  final: [(1, 100), (2, 100), (3, 300)]
+
+=== E5 Write skew (optional) [REPEATABLE READ] ===
+  A: BEGIN ISOLATION LEVEL REPEATABLE READ                   -> BEGIN
+  B: BEGIN ISOLATION LEVEL REPEATABLE READ                   -> BEGIN
+  A: SELECT sum(bal) FROM acc                                -> [(200,)]
+  B: SELECT sum(bal) FROM acc                                -> [(200,)]
+  A: UPDATE acc SET bal = 0 WHERE id = 1                     -> UPDATE 1
+  B: UPDATE acc SET bal = 0 WHERE id = 2                     -> UPDATE 1
+  A: COMMIT                                                  -> COMMIT
+  B: COMMIT                                                  -> COMMIT
+  final: [(1, 0), (2, 0)]
+
+=== E5 Write skew (optional) [SERIALIZABLE] ===
+  A: BEGIN ISOLATION LEVEL SERIALIZABLE                      -> BEGIN
+  B: BEGIN ISOLATION LEVEL SERIALIZABLE                      -> BEGIN
+  A: SELECT sum(bal) FROM acc                                -> [(200,)]
+  B: SELECT sum(bal) FROM acc                                -> [(200,)]
+  A: UPDATE acc SET bal = 0 WHERE id = 1                     -> UPDATE 1
+  B: UPDATE acc SET bal = 0 WHERE id = 2                     -> UPDATE 1
+  A: COMMIT                                                  -> COMMIT
+  B: COMMIT                                                  -> ERROR: could not serialize access due to read/write dependencies among transactions
+  final: [(1, 0), (2, 100)]

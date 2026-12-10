@@ -1,0 +1,7 @@
+2026-12-10 20:48:02.904 UTC [928] ERROR:  deadlock detected
+2026-12-10 20:48:02.904 UTC [928] DETAIL:  Process 928 waits for ShareLock on transaction 4854; blocked by process 929.
+	Process 929 waits for ShareLock on transaction 4853; blocked by process 928.
+	Process 928: UPDATE acc SET bal = bal + 10 WHERE id = 2
+	Process 929: UPDATE acc SET bal = bal + 10 WHERE id = 1
+2026-12-10 20:48:02.904 UTC [928] HINT:  See server log for query details.
+2026-12-10 20:48:02.904 UTC [928] CONTEXT:  while updating tuple (0,2) in relation "acc"

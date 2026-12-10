@@ -1,0 +1,5 @@
+no retry         final =  200 (expected 300)   40001/40P01 errors = 100   increments given up = 100
+with retry loop  final =  300 (expected 300)   40001/40P01 errors =  79   increments given up = 0
+
+No update is ever lost at REPEATABLE READ: a conflicting transaction fails instead.
+The application's job is to catch 40001/40P01 and run the whole transaction again.

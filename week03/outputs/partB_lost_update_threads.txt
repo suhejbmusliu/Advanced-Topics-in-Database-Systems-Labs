@@ -1,0 +1,3 @@
+naive       final balance =  302   expected = 500   lost updates = 198
+for_update  final balance =  500   expected = 500   lost updates = 0
+atomic      final balance =  500   expected = 500   lost updates = 0
