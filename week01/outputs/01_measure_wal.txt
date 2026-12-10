@@ -1,0 +1,11 @@
+##### Check script 01_measure_wal.sql
+TRUNCATE TABLE
+CHECKPOINT
+WAL position before the insert: 0/2FFAC70
+INSERT 0 100000
+WAL position after the insert:  0/3F7B5B8
+ wal_generated | table_size | index_size | wal_to_data_ratio 
+---------------+------------+------------+-------------------
+ 16 MB         | 6672 kB    | 2208 kB    |              1.79
+(1 row)
+

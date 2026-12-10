@@ -1,0 +1,11 @@
+$ docker exec -u postgres ce502-postgres bash /kit/labs/week01/scripts/04_waldump_range.sh 0/3FAE0B8 0/3FB01C8
+== Log records from 0/3FAE0B8 to 0/3FB01C8 ==
+rmgr: Heap        len (rec/tot):     65/  8221, tx:        754, lsn: 0/03FAE0B8, prev 0/03FAE040, desc: HOT_UPDATE old_xmax: 754, old_off: 2, old_infobits: [], flags: 0x20, new_xmax: 0, new_off: 121, blkref #0: rel 1663/16384/16427 blk 0 FPW
+rmgr: Transaction len (rec/tot):     34/    34, tx:        754, lsn: 0/03FB00F0, prev 0/03FAE0B8, desc: COMMIT 2026-12-10 20:43:51.354304 UTC
+rmgr: Heap2       len (rec/tot):     59/    59, tx:          0, lsn: 0/03FB0118, prev 0/03FB00F0, desc: PRUNE snapshotConflictHorizon: 754, nredirected: 1, ndead: 0, nunused: 0, redirected: [2->121], dead: [], unused: [], blkref #0: rel 1663/16384/16427 blk 0
+rmgr: Heap        len (rec/tot):     70/    70, tx:        755, lsn: 0/03FB0158, prev 0/03FB0118, desc: HOT_UPDATE old_xmax: 755, old_off: 3, old_infobits: [], flags: 0x20, new_xmax: 0, new_off: 122, blkref #0: rel 1663/16384/16427 blk 0
+rmgr: Transaction len (rec/tot):     34/    34, tx:        755, lsn: 0/03FB01A0, prev 0/03FB0158, desc: COMMIT 2026-12-10 20:43:51.358102 UTC
+
+Compare the two UPDATE records (Heap). The first ends with 'FPW' and its total length
+(the number after the slash in 'len (rec/tot)') is about 8 kB: it carries a full-page image.
+The second has no FPW and is under 100 bytes: it carries only the change.

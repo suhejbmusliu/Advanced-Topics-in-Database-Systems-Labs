@@ -1,0 +1,50 @@
+##### Steps 5-6 by hand
+SELECT qty FROM stock WHERE item = 500;
+ qty 
+-----
+  20
+(1 row)
+
+SELECT balance FROM customer WHERE id = 1;
+ balance 
+---------
+  100.00
+(1 row)
+
+BEGIN;
+BEGIN
+UPDATE stock    SET qty = qty - 1          WHERE item = 500;
+UPDATE 1
+UPDATE customer SET balance = balance - 25 WHERE id = 1;
+UPDATE 1
+SELECT qty FROM stock WHERE item = 500;
+ qty 
+-----
+  19
+(1 row)
+
+INSERT INTO orders VALUES (1, NULL);
+ERROR:  null value in column "customer_id" of relation "orders" violates not-null constraint
+DETAIL:  Failing row contains (1, null, null, null).
+SELECT 1;
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK;
+ROLLBACK
+SELECT * FROM stock WHERE item = 500;
+ item |    name     | qty 
+------+-------------+-----
+  500 | USB-C cable |  20
+(1 row)
+
+SELECT * FROM customer WHERE id = 1;
+ id |     name      | balance 
+----+---------------+---------
+  1 | Ana Petrovska |  100.00
+(1 row)
+
+SELECT count(*) FROM orders;
+ count 
+-------
+     0
+(1 row)
+

@@ -1,0 +1,33 @@
+##### 06_autocommit_savepoint.sql
+UPDATE 1
+UPDATE 1
+DELETE 0
+===== 1. Autocommit: every statement is its own transaction =====
+UPDATE 1
+UPDATE 1
+psql:/kit/labs/week01/sql/06_autocommit_savepoint.sql:13: ERROR:  null value in column "customer_id" of relation "orders" violates not-null constraint
+DETAIL:  Failing row contains (1, null, null, null).
+ stock_qty | customer_balance | orders 
+-----------+------------------+--------
+        19 |            75.00 |      0
+(1 row)
+
+-> Inconsistent: the customer paid and stock went down, but there is no order.
+UPDATE 1
+UPDATE 1
+===== 2. SAVEPOINT: undo only part of a transaction =====
+BEGIN
+UPDATE 1
+UPDATE 1
+SAVEPOINT
+psql:/kit/labs/week01/sql/06_autocommit_savepoint.sql:27: ERROR:  null value in column "customer_id" of relation "orders" violates not-null constraint
+DETAIL:  Failing row contains (1, null, null, null).
+ROLLBACK
+INSERT 0 1
+COMMIT
+ stock_qty | customer_balance | orders 
+-----------+------------------+--------
+        19 |            75.00 |      1
+(1 row)
+
+-> Consistent: one cable, one charge, one order. All three were committed together.

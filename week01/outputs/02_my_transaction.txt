@@ -1,0 +1,9 @@
+BEGIN
+UPDATE 1
+COMMIT
+
+Your transaction ID (my_txid): 753
+Its records are in WAL file:   000000010000000000000003
+
+Now open a SECOND terminal and run:
+  docker exec -u postgres ce502-postgres bash /kit/labs/week01/scripts/03_waldump.sh 000000010000000000000003 753

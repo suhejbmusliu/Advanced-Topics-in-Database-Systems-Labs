@@ -1,0 +1,18 @@
+ full_page_writes 
+------------------
+ on
+(1 row)
+
+VACUUM
+CHECKPOINT
+UPDATE 1
+UPDATE 1
+ bytes_first_update_after_checkpoint | bytes_second_update_same_page | row2_location | row3_location 
+-------------------------------------+-------------------------------+---------------+---------------
+                                8288 |                           176 | (0,121)       | (0,122)
+(1 row)
+
+
+To see the two records, run in your second terminal:
+  docker exec -u postgres ce502-postgres bash /kit/labs/week01/scripts/04_waldump_range.sh 0/3FAE0B8 0/3FB01C8
+Look for "FPW" in the first UPDATE record and its absence in the second.

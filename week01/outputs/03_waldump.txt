@@ -1,0 +1,10 @@
+$ docker exec -u postgres ce502-postgres bash /kit/labs/week01/scripts/03_waldump.sh 000000010000000000000003 753
+== Log records written by transaction 753 (pg_waldump -x 753) ==
+rmgr: Heap        len (rec/tot):     54/    54, tx:        753, lsn: 0/03F9D840, prev 0/03F9D7B0, desc: LOCK xmax: 753, off: 1, infobits: [LOCK_ONLY, EXCL_LOCK], flags: 0x00, blkref #0: rel 1663/16384/16427 blk 0
+rmgr: Heap        len (rec/tot):     80/    80, tx:        753, lsn: 0/03F9D878, prev 0/03F9D840, desc: UPDATE old_xmax: 753, old_off: 1, old_infobits: [], flags: 0x00, new_xmax: 0, new_off: 41, blkref #0: rel 1663/16384/16427 blk 833, blkref #1: rel 1663/16384/16427 blk 0
+rmgr: Btree       len (rec/tot):     64/    64, tx:        753, lsn: 0/03F9D8C8, prev 0/03F9D878, desc: INSERT_LEAF off: 3, blkref #0: rel 1663/16384/16429 blk 1
+rmgr: Transaction len (rec/tot):     34/    34, tx:        753, lsn: 0/03F9D908, prev 0/03F9D8C8, desc: COMMIT 2026-12-10 20:43:45.344118 UTC
+
+Each line is one log record. Find: rmgr (which part of the DBMS wrote it), tx (your transaction),
+lsn (its address in the log), prev (address of the record before it), desc (what changed),
+and the last record: Transaction ... COMMIT <time>.

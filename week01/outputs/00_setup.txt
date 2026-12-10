@@ -1,0 +1,19 @@
+psql:/kit/labs/week01/sql/00_setup.sql:5: NOTICE:  table "lab1" does not exist, skipping
+psql:/kit/labs/week01/sql/00_setup.sql:5: NOTICE:  table "orders" does not exist, skipping
+psql:/kit/labs/week01/sql/00_setup.sql:5: NOTICE:  table "customer" does not exist, skipping
+psql:/kit/labs/week01/sql/00_setup.sql:5: NOTICE:  table "stock" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+Setup complete: lab1 (empty), stock, customer, orders.
+   tbl    | count 
+----------+-------
+ stock    |     1
+ customer |     1
+ orders   |     0
+(3 rows)
+

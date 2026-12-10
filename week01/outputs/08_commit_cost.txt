@@ -1,0 +1,11 @@
+Inserting 2,000 rows three ways
+
+Method                                             time            speed           log
+1. COMMIT after every row                      13.241 s        151 rows/s      348.7 kB WAL
+2. one transaction, one COMMIT                  2.284 s        876 rows/s      270.3 kB WAL
+3. COMMIT every row, synchronous_commit=off     5.938 s        337 rows/s      343.8 kB WAL
+
+One big transaction was 5.8x faster than committing every row.
+synchronous_commit=off was 2.2x faster than the default, at a durability cost.
+Questions: why does method 1 write more WAL than method 2? Which method would you use
+to load a nightly file, and which for a bank transfer? Explain using the write-ahead rule.

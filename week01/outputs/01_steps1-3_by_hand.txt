@@ -1,0 +1,23 @@
+##### Steps 1-3 by hand
+SELECT pg_current_wal_lsn() AS lsn_before 
+LSN before: 0/2079968
+INSERT INTO lab1 SELECT g, md5(g::text) FROM generate_series(1, 100000) g;
+INSERT 0 100000
+SELECT pg_current_wal_lsn() AS lsn_after;
+ lsn_after 
+-----------
+ 0/2FFA2B8
+(1 row)
+
+SELECT pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), '0/2079968')) AS wal_generated;
+ wal_generated 
+---------------
+ 16 MB
+(1 row)
+
+SELECT pg_size_pretty(pg_relation_size('lab1')) AS table_size, pg_size_pretty(pg_indexes_size('lab1'))  AS index_size;
+ table_size | index_size 
+------------+------------
+ 6672 kB    | 2208 kB
+(1 row)
+

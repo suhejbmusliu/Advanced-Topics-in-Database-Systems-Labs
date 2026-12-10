@@ -1,0 +1,27 @@
+##### 05_rollback.sql
+--- Before ---
+ stock_qty | customer_balance | orders 
+-----------+------------------+--------
+        20 |           100.00 |      0
+(1 row)
+
+BEGIN
+UPDATE 1
+UPDATE 1
+--- Inside the transaction, after two successful updates ---
+ stock_qty | customer_balance 
+-----------+------------------
+        19 |            75.00
+(1 row)
+
+psql:/kit/labs/week01/sql/05_rollback.sql:18: ERROR:  null value in column "customer_id" of relation "orders" violates not-null constraint
+DETAIL:  Failing row contains (1, null, null, null).
+psql:/kit/labs/week01/sql/05_rollback.sql:19: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+--- After ROLLBACK ---
+ stock_qty | customer_balance | orders 
+-----------+------------------+--------
+        20 |           100.00 |      0
+(1 row)
+
+Stock and balance are unchanged: none of the three steps was kept.

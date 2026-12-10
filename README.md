@@ -1,0 +1,15 @@
+# CE 502 · Advanced Topics in Database Systems · Labs
+
+Practices 1–8 of CE 502 (International Balkan University). The lab kit comes from the course repository [afnhsn-ibu/ce502-db](https://github.com/afnhsn-ibu/ce502-db) (`kit/labs/weekNN`).
+
+Every week folder contains:
+
+- `report.md`, the report written from that week's `report-template.md`;
+- `outputs/`, the raw output of every step, as it was captured from the terminal;
+- any file the lab asks the student to write (SQL answers, Python code).
+
+| Week | Practice | Report |
+|---|---|---|
+| 1 | Inside the WAL: log volume, pg_waldump, full-page images, ROLLBACK | [week01/report.md](week01/report.md) |
+
+All labs ran against the course container `ce502/postgres:16` (PostgreSQL 16.10), started with `docker compose up -d --build` from the course kit.
