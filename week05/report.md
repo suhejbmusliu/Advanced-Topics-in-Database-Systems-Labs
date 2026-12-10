@@ -1,6 +1,6 @@
 # Practice 5 Report · Fragments as Partitions
 
-**CE 502 · Week 5** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 5** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Environment: course container `ce502/postgres:16` (PostgreSQL 16.10). Files: [`my_asg.sql`](my_asg.sql) (Part C), [`asg_minterms.py`](asg_minterms.py) (`minterms.py` adapted to ASG). Raw outputs: [`outputs/`](outputs/).
 > The template asks for Exercise 1 "on paper". It is typed out here in full. If a handwritten page is required, copy section 1 onto paper and insert a photo.

@@ -1,5 +1,5 @@
 -- CE 502 · Practice 4 · Part A · My answers
--- Name: Suhejb Musliu   Student ID: ______________
+-- Name: Suhejb Musliu   Student ID: 1003642
 --
 -- Run:
 --   docker exec -it ce502-postgres psql -U postgres -d week04 -f /kit/labs/week04/my_answers.sql

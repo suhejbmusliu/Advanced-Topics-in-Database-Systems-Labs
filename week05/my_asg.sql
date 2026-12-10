@@ -1,5 +1,5 @@
 -- CE 502 · Practice 5 · Part C · My fragmentation of ASG
--- Name: Suhejb Musliu   Student ID: ______________
+-- Name: Suhejb Musliu   Student ID: 1003642
 --
 -- Run:
 --   docker exec -it ce502-postgres psql -U postgres -d week05 -f /kit/labs/week05/my_asg.sql

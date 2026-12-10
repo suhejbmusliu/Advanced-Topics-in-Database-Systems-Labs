@@ -1,6 +1,6 @@
 # Practice 4 Report · A Two-Site Database
 
-**CE 502 · Week 4** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 4** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Environment: course container `ce502/postgres:16` (PostgreSQL 16.10). Files: [`my_answers.sql`](my_answers.sql), [`adh-worksheet.md`](adh-worksheet.md), [`improvement_partitioned_global.sql`](improvement_partitioned_global.sql). Raw outputs: [`outputs/`](outputs/).
 

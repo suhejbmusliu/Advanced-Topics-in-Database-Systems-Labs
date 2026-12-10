@@ -1,6 +1,6 @@
 # Practice 1 Report · Inside the WAL
 
-**CE 502 · Week 1** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 1** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Environment: course container `ce502/postgres:16` (PostgreSQL 16.10), Docker Desktop on Windows 11.
 > The full raw output of every step is in [`outputs/`](outputs/). The terminal output is pasted below as text instead of screenshots.

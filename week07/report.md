@@ -1,6 +1,6 @@
 # Practice 7 Report · From OLTP to a Star Schema and a Cube
 
-**CE 502 · Week 7** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 7** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Environment: course container `ce502/postgres:16` (PostgreSQL 16.10), data from `generate_sales.py` (seed 502). Files: [`my_snowflake.sql`](my_snowflake.sql), [`olap_extras.sql`](olap_extras.sql) (my queries for the OLAP questions). Raw outputs: [`outputs/`](outputs/).
 

@@ -1,6 +1,6 @@
 # Practice 6 Report · Bond Energy in Python and SQL
 
-**CE 502 · Week 6** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 6** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Files: [`python/bea_starter.py`](python/bea_starter.py) (completed), [`python/test_bea.py`](python/test_bea.py) (unchanged), [`python/part_b.py`](python/part_b.py) (second cut and allocation for Part B). Raw outputs: [`outputs/`](outputs/). Python 3.13, pytest 9.1.1; PostgreSQL 16.10 in the course container.
 

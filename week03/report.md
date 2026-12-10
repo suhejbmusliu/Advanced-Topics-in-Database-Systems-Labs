@@ -1,6 +1,6 @@
 # Practice 3 Report · Race Yourself
 
-**CE 502 · Week 3** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 3** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Environment: course container `ce502/postgres:16` (PostgreSQL 16.10). The two sessions A and B were two separate database connections. [`two_sessions.py`](two_sessions.py) sends the statements of `sql/eN_*/session_a.sql` and `session_b.sql` one step at a time, in step order, and the table is reset (`00_setup.sql`) before each run. The full transcript, with every step, is in [`outputs/partA_two_sessions.txt`](outputs/partA_two_sessions.txt).
 

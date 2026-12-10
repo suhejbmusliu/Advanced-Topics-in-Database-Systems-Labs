@@ -1,6 +1,6 @@
 # Practice 8 Report · DuckDB vs PostgreSQL
 
-**CE 502 · Week 8** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 8** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Data used: ☐ real NYC TLC data (Jan–Mar 2024) ☒ **synthetic data** (rows: **4,999,998**; `make_synthetic_trips.py`, fixed seed, 3 Parquet files of ~35 MB each)
 > Environment: Python 3.13 with DuckDB 1.5.6; PostgreSQL 16.10 in the course container (Docker Desktop, Windows 11). Files: [`python/my_query.py`](python/my_query.py), [`worksheet.md`](worksheet.md). Raw outputs: [`outputs/`](outputs/).

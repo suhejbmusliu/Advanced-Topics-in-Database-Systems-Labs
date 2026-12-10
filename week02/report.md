@@ -1,6 +1,6 @@
 # Practice 2 Report · Backup and Restore
 
-**CE 502 · Week 2** · Name: Suhejb Musliu · Student ID: ______________ · Date: 2026-12-10
+**CE 502 · Week 2** · Name: Suhejb Musliu · Student ID: 1003642 · Date: 2026-12-10
 
 > Environment: course container `ce502/postgres:16` (PostgreSQL 16.10), Docker Desktop on Windows 11. Raw output of every step: [`outputs/`](outputs/). Runbook: [`runbook.md`](runbook.md).
 
