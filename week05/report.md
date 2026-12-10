@@ -175,4 +175,4 @@ ASG should be **derived from PROJ**. Rule 1 says to follow the join used by more
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: I used Claude AI to understand minterms and partitioning and to help me write the fragmentation SQL and the report.

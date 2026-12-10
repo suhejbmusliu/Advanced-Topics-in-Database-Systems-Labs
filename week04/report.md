@@ -122,4 +122,4 @@ So `ddb_global` gives full network and physical independence and decent query tr
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: Claude AI helped me learn postgres_fdw and the relational algebra, and helped with the SQL answers and the report.

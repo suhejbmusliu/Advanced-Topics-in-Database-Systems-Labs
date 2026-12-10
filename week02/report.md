@@ -106,4 +106,4 @@ The streaming-replication demo (`replication-demo/`) is marked optional in the R
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: Claude AI helped me understand backup, restore and PITR, and helped with the recovery steps and the report text.

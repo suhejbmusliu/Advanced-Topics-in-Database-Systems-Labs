@@ -137,4 +137,4 @@ The script's design is **the same as mine from Part B**: student_f1 = {sid, gpa,
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: Claude AI helped me learn the Bond Energy Algorithm and helped with the Python functions and the report.

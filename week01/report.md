@@ -128,4 +128,4 @@ One big transaction was 5.8× faster than committing every row. Under the write-
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: I used Claude AI to learn how the WAL and pg_waldump work and to help me run the commands and write up the results.

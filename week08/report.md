@@ -129,4 +129,4 @@ Both give the same counts. A live dispatch map needs the stream (answer after ~1
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: Claude AI helped me understand row vs column storage and helped with my DuckDB query, the timings, the worksheet and the report.

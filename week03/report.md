@@ -123,4 +123,4 @@ with retry loop  final =  300 (expected 300)   40001/40P01 errors =  79   increm
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: I used Claude AI for learning the isolation levels and for help writing the two-session Python script and the report.

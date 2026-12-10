@@ -190,4 +190,4 @@ Both outputs are identical, and identical to the reference star answer. The snow
 
 ### Declaration
 
-I did this practice myself. Any help (classmates, AI tools, websites) is listed here: ______________
+I did this practice myself. Any help (classmates, AI tools, websites) is listed here: I used Claude AI for learning star schemas and OLAP, and for help with the snowflake SQL, the queries and the report.
