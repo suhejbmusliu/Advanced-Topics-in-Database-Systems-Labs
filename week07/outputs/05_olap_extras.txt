@@ -1,0 +1,148 @@
+SET
+=== Q3: share of each month in 2025 Q4
+ month_name | dollars  | pct_of_q4 
+------------+----------+-----------
+ October    |  5721100 |      24.1
+ November   |  7760186 |      32.7
+ December   | 10234030 |      43.2
+
+=== Q4: how many cells does the slice have (all cities x item types, 2025 Q1)?
+ cells 
+-------
+    16
+
+=== Q5 check cell: New York, computer, 2025 Q4 (a dice with one value per dimension)
+ dollars 
+---------
+ 4326980
+
+=== Q6 for comparison: a plain GROUP BY city, item_type (same numbers, one row per cell)
+   city    |     item_type      | dollars_k 
+-----------+--------------------+-----------
+ Chicago   | computer           |      7910
+ Chicago   | home entertainment |      2466
+ Chicago   | phone              |      4926
+ Chicago   | security           |       749
+ New York  | computer           |     12617
+ New York  | home entertainment |      3902
+ New York  | phone              |      8080
+ New York  | security           |      1125
+ Toronto   | computer           |      7614
+ Toronto   | home entertainment |      2398
+ Toronto   | phone              |      4687
+ Toronto   | security           |       699
+ Vancouver | computer           |      6468
+ Vancouver | home entertainment |      1995
+ Vancouver | phone              |      4283
+ Vancouver | security           |       619
+
+=== Q6 rewritten (pivot the other way): item types as rows, cities as columns (2025, dollars in thousands)
+     item_type      | chicago_k | new_york_k | toronto_k | vancouver_k 
+--------------------+-----------+------------+-----------+-------------
+ computer           |      7910 |      12617 |      7614 |        6468
+ home entertainment |      2466 |       3902 |      2398 |        1995
+ phone              |      4926 |       8080 |      4687 |        4283
+ security           |       749 |       1125 |       699 |         619
+
+=== Q9 compared: a full CUBE (item_type, branch_type) has how many rows?
+ rows_full_cube 
+----------------
+             20
+
+=== Q11 at 5,000: the cells that remain
+ year |   city    |  brand   | n_lines |  dollars  
+------+-----------+----------+---------+-----------
+      |           |          |  200000 | 140177214
+ 2025 |           |          |  100531 |  70536571
+ 2024 |           |          |   99469 |  69640644
+      | New York  |          |   72654 |  50937973
+      | Chicago   |          |   46228 |  32159585
+      | Toronto   |          |   43776 |  30411774
+      |           | Lumo     |   38337 |  35849536
+      |           | Kestrel  |   38272 |   7704244
+      | Vancouver |          |   37342 |  26667883
+ 2024 | New York  |          |   36330 |  25214083
+ 2025 | New York  |          |   36324 |  25723889
+      |           | Corex    |   27893 |  19734539
+ 2025 | Chicago   |          |   23374 |  16050038
+ 2024 | Chicago   |          |   22854 |  16109546
+ 2025 | Toronto   |          |   22130 |  15397132
+ 2024 | Toronto   |          |   21646 |  15014642
+ 2025 |           | Lumo     |   19366 |  18068107
+ 2025 |           | Kestrel  |   19291 |   3907597
+ 2024 |           | Kestrel  |   18981 |   3796647
+ 2024 |           | Lumo     |   18971 |  17781429
+ 2025 | Vancouver |          |   18703 |  13365510
+ 2024 | Vancouver |          |   18639 |  13302372
+      |           | Nordbook |   18626 |  43101883
+      |           | Sentra   |   14320 |   4297671
+      |           | Sonix    |   14290 |  11805188
+      |           | Flowcast |   14175 |   1285318
+      |           | Vistara  |   14172 |   8680689
+ 2024 |           | Corex    |   13981 |   9938825
+      | New York  | Lumo     |   13941 |  13054586
+ 2025 |           | Corex    |   13912 |   9795713
+      | New York  | Kestrel  |   13841 |   2821683
+      |           | Keyway   |   10616 |   1984712
+      | New York  | Corex    |   10107 |   6970891
+ 2025 |           | Nordbook |    9388 |  21934446
+      |           | Clarion  |    9299 |   5733435
+ 2024 |           | Nordbook |    9238 |  21167437
+      | Chicago   | Lumo     |    8881 |   8181873
+      | Chicago   | Kestrel  |    8843 |   1730066
+      | Toronto   | Kestrel  |    8396 |   1688835
+      | Toronto   | Lumo     |    8322 |   7634030
+ 2025 |           | Sentra   |    7298 |   2185239
+ 2024 |           | Sonix    |    7214 |   6032555
+      | Vancouver | Lumo     |    7193 |   6979047
+      | Vancouver | Kestrel  |    7192 |   1463660
+ 2025 |           | Flowcast |    7112 |    645161
+ 2025 |           | Vistara  |    7110 |   4342684
+ 2025 |           | Sonix    |    7076 |   5772633
+ 2024 |           | Flowcast |    7063 |    640157
+ 2024 |           | Vistara  |    7062 |   4338005
+ 2024 |           | Sentra   |    7022 |   2112432
+ 2025 | New York  | Lumo     |    6991 |   6635847
+ 2024 | New York  | Lumo     |    6950 |   6418739
+ 2025 | New York  | Kestrel  |    6933 |   1444627
+ 2024 | New York  | Kestrel  |    6908 |   1377056
+      | New York  | Nordbook |    6789 |  15752959
+      | Chicago   | Corex    |    6435 |   4564864
+      | Toronto   | Corex    |    6077 |   4433052
+ 2025 |           | Keyway   |    5360 |   1006747
+      | Vancouver | Corex    |    5274 |   3765732
+ 2024 |           | Keyway   |    5256 |    977965
+      | New York  | Vistara  |    5219 |   3219873
+      | New York  | Sonix    |    5185 |   4325576
+      | New York  | Flowcast |    5182 |    482517
+      | New York  | Sentra   |    5119 |   1526434
+ 2025 | New York  | Corex    |    5079 |   3535947
+ 2024 | New York  | Corex    |    5028 |   3434944
+
+=== Q11: cells per threshold, and per cuboid
+ cells_total | cells_ge_1000 | cells_ge_5000 
+-------------+---------------+---------------
+         165 |           161 |            66
+
+     cuboid      | cells | ge_1000 | ge_5000 | min_lines | max_lines 
+-----------------+-------+---------+---------+-----------+-----------
+ year city brand |    80 |      76 |       6 |       844 |      6991
+ city brand      |    40 |      40 |      17 |      1733 |     13941
+ year brand      |    20 |      20 |      18 |      4618 |     19366
+ year city       |     8 |       8 |       8 |     18639 |     36330
+ brand           |    10 |      10 |      10 |      9299 |     38337
+ city            |     4 |       4 |       4 |     37342 |     72654
+ year            |     2 |       2 |       2 |     99469 |    100531
+                 |     1 |       1 |       1 |    200000 |    200000
+
+=== Q10: can the materialised view answer "dollars by branch type"? It has no branch column:
+ column_name 
+-------------
+ year
+ month
+ city
+ item_type
+ units
+ dollars
+ n_lines
+

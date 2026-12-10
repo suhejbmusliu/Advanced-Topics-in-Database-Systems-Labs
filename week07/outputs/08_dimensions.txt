@@ -1,0 +1,53 @@
+ item_key |    item_name     |  brand   |     item_type      |      supplier      
+----------+------------------+----------+--------------------+--------------------
+        1 | 55in LED TV      | Vistara  | home entertainment | Pacific Imports
+        2 | Soundbar 300     | Sonix    | home entertainment | Pacific Imports
+        3 | Blu-ray Player   | Vistara  | home entertainment | Pacific Imports
+        4 | Streaming Stick  | Flowcast | home entertainment | Delta Supply
+        5 | Home Theater Kit | Sonix    | home entertainment | Pacific Imports
+        6 | Laptop 14        | Nordbook | computer           | North Distribution
+        7 | Laptop 16 Pro    | Nordbook | computer           | North Distribution
+        8 | Desktop Tower    | Corex    | computer           | North Distribution
+        9 | 27in Monitor     | Clarion  | computer           | Delta Supply
+       10 | Wireless Mouse   | Corex    | computer           | North Distribution
+       11 | Phone S          | Lumo     | phone              | Global Mobile
+       12 | Phone S Max      | Lumo     | phone              | Global Mobile
+       13 | Phone Lite       | Kestrel  | phone              | Global Mobile
+       14 | Charger 65W      | Kestrel  | phone              | Global Mobile
+       15 | Earbuds          | Lumo     | phone              | Global Mobile
+       16 | Door Camera      | Sentra   | security           | SafeHome Wholesale
+       17 | Alarm Kit        | Sentra   | security           | SafeHome Wholesale
+       18 | Smart Lock       | Keyway   | security           | SafeHome Wholesale
+       19 | Motion Sensor    | Keyway   | security           | SafeHome Wholesale
+       20 | Indoor Camera    | Sentra   | security           | SafeHome Wholesale
+(20 rows)
+
+ facts  | count 
+--------+-------
+ 200000 |     2
+(1 row)
+
+ location_key |   city    | province_or_state | country 
+--------------+-----------+-------------------+---------
+            1 | Chicago   | Illinois          | USA
+            2 | New York  | New York          | USA
+            3 | Toronto   | Ontario           | Canada
+            4 | Vancouver | British Columbia  | Canada
+(4 rows)
+
+ branch_key |    branch_name     | branch_type 
+------------+--------------------+-------------
+          1 | Chicago Flagship   | flagship
+          2 | Chicago Mall       | mall
+          3 | Chicago Outlet     | outlet
+          4 | New York Flagship  | flagship
+          5 | New York Mall      | mall
+          6 | New York Outlet    | outlet
+          7 | Toronto Flagship   | flagship
+          8 | Toronto Mall       | mall
+          9 | Toronto Outlet     | outlet
+         10 | Vancouver Flagship | flagship
+         11 | Vancouver Mall     | mall
+         12 | Vancouver Outlet   | outlet
+(12 rows)
+

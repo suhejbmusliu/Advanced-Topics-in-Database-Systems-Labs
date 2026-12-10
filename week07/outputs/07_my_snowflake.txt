@@ -1,0 +1,54 @@
+SET
+psql:my_snowflake.sql:8: NOTICE:  table "dim_item_sf" does not exist, skipping
+psql:my_snowflake.sql:8: NOTICE:  table "dim_supplier" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+INSERT 0 5
+CREATE TABLE
+INSERT 0 20
+=== The two new tables ===
+ supplier_key |   supplier_name    
+--------------+--------------------
+            1 | Delta Supply
+            2 | Global Mobile
+            3 | North Distribution
+            4 | Pacific Imports
+            5 | SafeHome Wholesale
+(5 rows)
+
+ items_in_dim_item_sf | suppliers_used 
+----------------------+----------------
+                   20 |              5
+(1 row)
+
+=== Star: dollars by supplier ===
+      supplier      | dollars  
+--------------------+----------
+ North Distribution | 62836421
+ Global Mobile      | 43553780
+ Pacific Imports    | 20485878
+ Delta Supply       |  7018753
+ SafeHome Wholesale |  6282383
+(5 rows)
+
+=== Snowflake: dollars by supplier (two joins: fact -> item -> supplier) ===
+      supplier      | dollars  
+--------------------+----------
+ North Distribution | 62836421
+ Global Mobile      | 43553780
+ Pacific Imports    | 20485878
+ Delta Supply       |  7018753
+ SafeHome Wholesale |  6282383
+(5 rows)
+
+=== Check: the two answers are identical (expect 0 rows in both directions) ===
+ supplier | round 
+----------+-------
+(0 rows)
+
+=== What the snowflake saves: each supplier name is now stored once, not once per item ===
+ supplier_names_in_star | supplier_names_in_snowflake 
+------------------------+-----------------------------
+                     20 |                           5
+(1 row)
+

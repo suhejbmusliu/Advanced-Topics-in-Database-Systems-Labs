@@ -16,5 +16,6 @@ Every week folder contains:
 | 4 | Distributed DB: relational algebra ↔ SQL, two sites with postgres_fdw, A/D/H classification | [week04/report.md](week04/report.md) |
 | 5 | Horizontal fragmentation: minterms, LIST/RANGE partitions, derived fragmentation, ASG design | [week05/report.md](week05/report.md) |
 | 6 | Vertical fragmentation: Bond Energy Algorithm in Python (8/8 tests), STUDENT design, fragments in SQL | [week06/report.md](week06/report.md) |
+| 7 | Data warehousing: star schema, ETL, OLAP (roll-up … CUBE, iceberg), materialised view timing, snowflake | [week07/report.md](week07/report.md) |
 
 All labs ran against the course container `ce502/postgres:16` (PostgreSQL 16.10), started with `docker compose up -d --build` from the course kit.

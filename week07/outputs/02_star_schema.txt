@@ -1,0 +1,9 @@
+DROP SCHEMA
+psql:sql/02_star_schema.sql:5: NOTICE:  schema "dw" does not exist, skipping
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE

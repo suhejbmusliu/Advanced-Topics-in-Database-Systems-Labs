@@ -1,0 +1,18 @@
+SET
+TRUNCATE TABLE
+INSERT 0 731
+INSERT 0 20
+INSERT 0 4
+INSERT 0 12
+INSERT 0 200000
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+ANALYZE
+=== ETL check: units and dollars must be identical in both rows ===
+ source | units  |   dollars    
+--------+--------+--------------
+ oltp   | 391728 | 140177214.35
+ dw     | 391728 | 140177214.35
+(2 rows)
+

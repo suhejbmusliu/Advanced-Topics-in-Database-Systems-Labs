@@ -1,0 +1,28 @@
+DROP SCHEMA
+psql:sql/01_oltp_schema.sql:5: NOTICE:  schema "oltp" does not exist, skipping
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+COPY 4
+COPY 12
+COPY 20
+COPY 5000
+COPY 120181
+COPY 200000
+ order_id | order_date | customer_name  |  item_name  | quantity | unit_price 
+----------+------------+----------------+-------------+----------+------------
+     1000 | 2024-12-26 | Customer 03942 | Charger 65W |        1 |      38.19
+(1 row)
+
+ table_name  | row_count 
+-------------+-----------
+ customer    |      5000
+ sales_order |    120181
+ order_line  |    200000
+(3 rows)
+

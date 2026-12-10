@@ -1,0 +1,1 @@
+Wrote 120,181 orders and 200,000 order lines to C:\Users\Suhejb\AppData\Roaming\Claude\scratch-workspaces\e76d1795-49d8-4226-90ff-7307e09956fe\da0cd660-d0aa-4fc5-b7ab-b37fd742fd66\scratch-2026-12-10-73885d\ce502-db\kit\labs\week07\data

@@ -1,0 +1,63 @@
+SET
+=== 1. On the fact table: 200,000 rows, two joins ===
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=5698.24..5699.34 rows=8 width=44) (actual rows=8 loops=1)
+   Group Key: t.year, l.city
+   ->  Gather Merge  (cost=5698.24..5699.16 rows=8 width=44) (actual rows=16 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         ->  Sort  (cost=4698.23..4698.25 rows=8 width=44) (actual rows=8 loops=2)
+               Sort Key: t.year, l.city
+               Sort Method: quicksort  Memory: 25kB
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate  (cost=4698.01..4698.11 rows=8 width=44) (actual rows=8 loops=2)
+                     Group Key: t.year, l.city
+                     Batches: 1  Memory Usage: 24kB
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     ->  Hash Join  (cost=24.54..3815.65 rows=117647 width=18) (actual rows=100000 loops=2)
+                           Hash Cond: (f.location_key = l.location_key)
+                           ->  Hash Join  (cost=23.45..3178.53 rows=117647 width=14) (actual rows=100000 loops=2)
+                                 Hash Cond: (f.time_key = t.time_key)
+                                 ->  Parallel Seq Scan on fact_sales f  (cost=0.00..2844.47 rows=117647 width=14) (actual rows=100000 loops=2)
+                                 ->  Hash  (cost=14.31..14.31 rows=731 width=8) (actual rows=731 loops=2)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 37kB
+                                       ->  Seq Scan on dim_time t  (cost=0.00..14.31 rows=731 width=8) (actual rows=731 loops=2)
+                           ->  Hash  (cost=1.04..1.04 rows=4 width=12) (actual rows=4 loops=2)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 ->  Seq Scan on dim_location l  (cost=0.00..1.04 rows=4 width=12) (actual rows=4 loops=2)
+ Planning Time: 0.889 ms
+ Execution Time: 28.247 ms
+(26 rows)
+
+=== 2. On the materialised view: 384 pre-aggregated cells, no joins ===
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ HashAggregate  (cost=19.62..22.12 rows=200 width=68) (actual rows=8 loops=1)
+   Group Key: year, city
+   Batches: 1  Memory Usage: 40kB
+   ->  Seq Scan on mv_month_city_type  (cost=0.00..15.50 rows=550 width=68) (actual rows=384 loops=1)
+ Planning Time: 0.136 ms
+ Execution Time: 0.130 ms
+(6 rows)
+
+=== 3. Same answer? (both result sets, side by side) ===
+ year |   city    | from_fact_table |  from_view  | same 
+------+-----------+-----------------+-------------+------
+ 2024 | Chicago   |     16109546.23 | 16109546.23 | t
+ 2024 | New York  |     25214083.40 | 25214083.40 | t
+ 2024 | Toronto   |     15014641.89 | 15014641.89 | t
+ 2024 | Vancouver |     13302372.33 | 13302372.33 | t
+ 2025 | Chicago   |     16050038.47 | 16050038.47 | t
+ 2025 | New York  |     25723889.33 | 25723889.33 | t
+ 2025 | Toronto   |     15397132.33 | 15397132.33 | t
+ 2025 | Vancouver |     13365510.37 | 13365510.37 | t
+(8 rows)
+
+=== 4. The price: the view is a stored copy. After the next ETL load it is stale until refreshed. ===
+Run after every load:  REFRESH MATERIALIZED VIEW mv_month_city_type;
+ fact_table_size | view_size 
+-----------------+-----------
+ 13 MB           | 64 kB
+(1 row)
+

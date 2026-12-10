@@ -1,0 +1,147 @@
+SET
+=== Q1. Base view: dollars by year, quarter, city, item type (first rows) ===
+ year | quarter |   city   |     item_type      |  dollars   
+------+---------+----------+--------------------+------------
+ 2024 | Q1      | Chicago  | computer           | 1448598.05
+ 2024 | Q1      | Chicago  | home entertainment |  471199.62
+ 2024 | Q1      | Chicago  | phone              |  949829.91
+ 2024 | Q1      | Chicago  | security           |  123832.90
+ 2024 | Q1      | New York | computer           | 2410384.77
+ 2024 | Q1      | New York | home entertainment |  805138.29
+ 2024 | Q1      | New York | phone              | 1473794.62
+ 2024 | Q1      | New York | security           |  217860.67
+
+=== Q2. ROLL-UP on location: city -> country ===
+ country | year |   dollars   
+---------+------+-------------
+ Canada  | 2024 | 28317014.22
+ Canada  | 2025 | 28762642.70
+ USA     | 2024 | 41323629.63
+ USA     | 2025 | 41773927.80
+
+=== Q3. DRILL-DOWN on time: quarter -> month, for 2025 Q4 ===
+ month | month_name |   dollars   
+-------+------------+-------------
+    10 | October    |  5721100.24
+    11 | November   |  7760186.16
+    12 | December   | 10234030.01
+
+=== Q4. SLICE: fix one dimension (time = 2025 Q1) ===
+   city   |     item_type      | units 
+----------+--------------------+-------
+ Chicago  | computer           |  2360
+ Chicago  | home entertainment |  1797
+ Chicago  | phone              |  3266
+ Chicago  | security           |  1048
+ New York | computer           |  3964
+ New York | home entertainment |  2930
+ New York | phone              |  5336
+ New York | security           |  1698
+
+=== Q5. DICE: sub-cube on several dimensions ===
+ quarter |   city    | item_type |  dollars   
+---------+-----------+-----------+------------
+ Q1      | Toronto   | computer  | 1417518.00
+ Q1      | Toronto   | phone     |  854113.22
+ Q1      | Vancouver | computer  | 1310343.31
+ Q1      | Vancouver | phone     |  831745.29
+ Q2      | Toronto   | computer  | 1732697.23
+ Q2      | Toronto   | phone     | 1083578.29
+ Q2      | Vancouver | computer  | 1439336.03
+ Q2      | Vancouver | phone     |  938811.56
+
+=== Q6. PIVOT: item types become columns (2025, dollars in thousands) ===
+   city    | home_ent_k | computer_k | phone_k | security_k 
+-----------+------------+------------+---------+------------
+ Chicago   |       2466 |       7910 |    4926 |        749
+ New York  |       3902 |      12617 |    8080 |       1125
+ Toronto   |       2398 |       7614 |    4687 |        699
+ Vancouver |       1995 |       6468 |    4283 |        619
+
+=== Q7. GROUP BY ROLLUP: country > city subtotals and grand total (2025) ===
+     country     |     city     | dollars  
+-----------------+--------------+----------
+ Canada          | Toronto      | 15397132
+ Canada          | Vancouver    | 13365510
+ Canada          | (all cities) | 28762643
+ USA             | Chicago      | 16050038
+ USA             | New York     | 25723889
+ USA             | (all cities) | 41773928
+ (all countries) | (all cities) | 70536571
+
+=== Q8. GROUP BY CUBE: all 4 cuboids of (quarter, item_type) for 2025 ===
+ quarter |     item_type      | grouping_id | dollars  
+---------+--------------------+-------------+----------
+ Q1      | computer           |           0 |  6642340
+ Q1      | home entertainment |           0 |  2026648
+ Q1      | phone              |           0 |  4277627
+ Q1      | security           |           0 |   590269
+ Q2      | computer           |           0 |  7820135
+ Q2      | home entertainment |           0 |  2437860
+ Q2      | phone              |           0 |  4976035
+ Q2      | security           |           0 |   715239
+ Q3      | computer           |           0 |  8425760
+ Q3      | home entertainment |           0 |  2711477
+ Q3      | phone              |           0 |  5395554
+ Q3      | security           |           0 |   802311
+ Q4      | computer           |           0 | 11720168
+ Q4      | home entertainment |           0 |  3584494
+ Q4      | phone              |           0 |  7326488
+ Q4      | security           |           0 |  1084166
+ Q1      | ALL                |           1 | 13536884
+ Q2      | ALL                |           1 | 15949268
+ Q3      | ALL                |           1 | 17335101
+ Q4      | ALL                |           1 | 23715316
+ ALL     | computer           |           2 | 34608403
+ ALL     | home entertainment |           2 | 10760478
+ ALL     | phone              |           2 | 21975704
+ ALL     | security           |           2 |  3191986
+ ALL     | ALL                |           3 | 70536571
+
+=== Q9. GROUPING SETS: only the cuboids we need (by type, by branch type, total) ===
+     item_type      | branch_type |  dollars  
+--------------------+-------------+-----------
+ computer           |             |  68569856
+ home entertainment |             |  21771196
+ phone              |             |  43553780
+ security           |             |   6282383
+                    | flagship    |  49889981
+                    | mall        |  47967211
+                    | outlet      |  42320022
+                    |             | 140177214
+
+=== Q10. Partial materialisation: a materialized view of one cuboid ===
+DROP MATERIALIZED VIEW
+psql:sql/04_olap.sql:101: NOTICE:  materialized view "mv_month_city_type" does not exist, skipping
+SELECT 384
+ year |   city    |   dollars   
+------+-----------+-------------
+ 2024 | Chicago   | 16109546.23
+ 2024 | New York  | 25214083.40
+ 2024 | Toronto   | 15014641.89
+ 2024 | Vancouver | 13302372.33
+
+REFRESH MATERIALIZED VIEW
+ cells_in_view 
+---------------
+           384
+
+=== Q11. ICEBERG query: only cells with at least 1,000 order lines (min support) ===
+ year |   city    |  brand  | n_lines |  dollars  
+------+-----------+---------+---------+-----------
+      |           |         |  200000 | 140177214
+ 2025 |           |         |  100531 |  70536571
+ 2024 |           |         |   99469 |  69640644
+      | New York  |         |   72654 |  50937973
+      | Chicago   |         |   46228 |  32159585
+      | Toronto   |         |   43776 |  30411774
+      |           | Lumo    |   38337 |  35849536
+      |           | Kestrel |   38272 |   7704244
+      | Vancouver |         |   37342 |  26667883
+ 2024 | New York  |         |   36330 |  25214083
+
+=== Q11 (count). How many cells of the cube (year, city, brand) pass the threshold? ===
+ cells_total | cells_ge_1000 
+-------------+---------------
+         165 |           161
+
