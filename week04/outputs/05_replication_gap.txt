@@ -1,0 +1,22 @@
+         List of foreign tables
+ Schema |        Table        | Server  
+--------+---------------------+---------
+ nyc    | customer            | newyork
+ nyc    | customer_md_replica | newyork
+ nyc    | manufacturer        | newyork
+ nyc    | orders              | newyork
+ nyc    | part                | newyork
+(5 rows)
+
+UPDATE bal.customer SET cname = 'Chesapeake Supply Co.' WHERE cno = 1;
+UPDATE 1
+SELECT 'baltimore (primary copy)' AS site, cname FROM bal.customer WHERE cno = 1
+UNION ALL SELECT 'newyork (replica)', cname FROM nyc.customer_md_replica WHERE cno = 1;
+           site           |         cname         
+--------------------------+-----------------------
+ baltimore (primary copy) | Chesapeake Supply Co.
+ newyork (replica)        | Chesapeake Supply
+(2 rows)
+
+UPDATE bal.customer SET cname = 'Chesapeake Supply' WHERE cno = 1;
+UPDATE 1

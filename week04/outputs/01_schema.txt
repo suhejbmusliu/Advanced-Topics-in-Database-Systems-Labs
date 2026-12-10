@@ -1,0 +1,21 @@
+psql:/kit/labs/week04/sql/01_schema.sql:8: NOTICE:  table "orders" does not exist, skipping
+psql:/kit/labs/week04/sql/01_schema.sql:8: NOTICE:  table "part" does not exist, skipping
+psql:/kit/labs/week04/sql/01_schema.sql:8: NOTICE:  table "customer" does not exist, skipping
+psql:/kit/labs/week04/sql/01_schema.sql:8: NOTICE:  table "manufacturer" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 4
+INSERT 0 9
+INSERT 0 8
+INSERT 0 16
+     tbl      | count 
+--------------+-------
+ manufacturer |     4
+ customer     |     9
+ part         |     8
+ orders       |    16
+(4 rows)
+

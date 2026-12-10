@@ -1,0 +1,62 @@
+                              View "public.customer"
+ Column  |     Type     | Collation | Nullable | Default | Storage  | Description 
+---------+--------------+-----------+----------+---------+----------+-------------
+ cno     | integer      |           |          |         | plain    | 
+ cname   | text         |           |          |         | extended | 
+ address | text         |           |          |         | extended | 
+ state   | character(2) |           |          |         | extended | 
+View definition:
+ SELECT customer.cno,
+    customer.cname,
+    customer.address,
+    customer.state
+   FROM bal.customer
+UNION ALL
+ SELECT customer.cno,
+    customer.cname,
+    customer.address,
+    customer.state
+   FROM nyc.customer;
+
+EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM customer WHERE state = 'MD';
+                                            QUERY PLAN                                             
+---------------------------------------------------------------------------------------------------
+ Append
+   ->  Foreign Scan on bal.customer customer_1
+         Output: customer_1.cno, customer_1.cname, customer_1.address, customer_1.state
+         Remote SQL: SELECT cno, cname, address, state FROM public.customer WHERE ((state = 'MD'))
+   ->  Foreign Scan on nyc.customer customer_2
+         Output: customer_2.cno, customer_2.cname, customer_2.address, customer_2.state
+         Remote SQL: SELECT cno, cname, address, state FROM public.customer WHERE ((state = 'MD'))
+(7 rows)
+
+INSERT INTO bal.customer VALUES (10, 'Peoria Pumps', 'Peoria', 'IL');
+INSERT 0 1
+INSERT INTO nyc.customer VALUES (11, 'Austin Air',   'Austin', 'TX');
+ERROR:  new row for relation "customer" violates check constraint "customer_state_check"
+DETAIL:  Failing row contains (11, Austin Air, Austin, TX).
+CONTEXT:  remote SQL command: INSERT INTO public.customer(cno, cname, address, state) VALUES ($1, $2, $3, $4)
+SELECT count(*) FROM customer;
+ count 
+-------
+     9
+(1 row)
+
+SELECT * FROM customer ORDER BY cno;
+ cno |       cname        |           address            | state 
+-----+--------------------+------------------------------+-------
+   1 | Chesapeake Supply  | 12 Harbor St, Baltimore      | MD
+   2 | Annapolis Marine   | 4 Dock Rd, Annapolis         | MD
+   3 | Hudson Hardware    | 200 Broadway, New York       | NY
+   4 | Albany Builders    | 9 State St, Albany           | NY
+   5 | Windy City Repairs | 55 Lake St, Chicago          | IL
+   6 | Springfield Works  | 8 Capitol Ave, Springfield   | IL
+   7 | Golden Gate Labs   | 1 Market St, San Francisco   | CA
+   8 | LA Fabrication     | 700 Sunset Blvd, Los Angeles | CA
+  10 | Peoria Pumps       | Peoria                       | IL
+(9 rows)
+
+INSERT INTO customer VALUES (12, 'Global Insert Co', 'Baltimore', 'MD');
+ERROR:  cannot insert into view "customer"
+DETAIL:  Views containing UNION, INTERSECT, or EXCEPT are not automatically updatable.
+HINT:  To enable inserting into the view, provide an INSTEAD OF INSERT trigger or an unconditional ON INSERT DO INSTEAD rule.

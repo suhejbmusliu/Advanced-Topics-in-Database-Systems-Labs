@@ -1,0 +1,26 @@
+NOTICE:  table "customer_g" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE FOREIGN TABLE
+CREATE FOREIGN TABLE
+=== 1. Fragment pruning: only Baltimore is asked for MD customers
+                                         QUERY PLAN                                          
+---------------------------------------------------------------------------------------------
+ Foreign Scan on public.customer_g_bal customer_g
+   Output: customer_g.cno, customer_g.cname, customer_g.address, customer_g.state
+   Remote SQL: SELECT cno, cname, address, state FROM public.customer WHERE ((state = 'MD'))
+(3 rows)
+
+=== 2. Insert transparency: the user does not name a site, the row is routed by its state
+INSERT 0 1
+   stored_in    | cno |        cname        |   address    | state 
+----------------+-----+---------------------+--------------+-------
+ customer_g_nyc |  12 | Hudson Valley Tools | Poughkeepsie | NY
+(1 row)
+
+=== 3. Incompleteness is now detected by the GLOBAL layer, before any site is contacted
+ERROR:  no partition of relation "customer_g" found for row
+DETAIL:  Partition key of the failing row contains (state) = (TX).
+=== clean up the test row
+DELETE 1
+DROP TABLE

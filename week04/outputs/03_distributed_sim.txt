@@ -1,0 +1,99 @@
+psql:/kit/labs/week04/sql/03_distributed_sim.sql:20: NOTICE:  database "ddb_global" does not exist, skipping
+DROP DATABASE
+psql:/kit/labs/week04/sql/03_distributed_sim.sql:21: NOTICE:  database "site_baltimore" does not exist, skipping
+psql:/kit/labs/week04/sql/03_distributed_sim.sql:22: NOTICE:  database "site_newyork" does not exist, skipping
+DROP DATABASE
+DROP DATABASE
+CREATE DATABASE
+CREATE DATABASE
+CREATE DATABASE
+You are now connected to database "site_baltimore" as user "postgres".
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 4
+INSERT 0 8
+You are now connected to database "site_newyork" as user "postgres".
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 4
+INSERT 0 2
+INSERT 0 8
+You are now connected to database "site_baltimore" as user "postgres".
+INSERT 0 4
+INSERT 0 8
+You are now connected to database "site_newyork" as user "postgres".
+INSERT 0 4
+INSERT 0 8
+You are now connected to database "ddb_global" as user "postgres".
+CREATE EXTENSION
+CREATE SERVER
+CREATE SERVER
+CREATE USER MAPPING
+CREATE USER MAPPING
+CREATE SCHEMA
+CREATE SCHEMA
+IMPORT FOREIGN SCHEMA
+IMPORT FOREIGN SCHEMA
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+=== Which site holds which customer? (the user never needs to know)
+   site    | cno |       cname        | state 
+-----------+-----+--------------------+-------
+ baltimore |   1 | Chesapeake Supply  | MD
+ baltimore |   2 | Annapolis Marine   | MD
+ newyork   |   3 | Hudson Hardware    | NY
+ newyork   |   4 | Albany Builders    | NY
+ baltimore |   5 | Windy City Repairs | IL
+ baltimore |   6 | Springfield Works  | IL
+ newyork   |   7 | Golden Gate Labs   | CA
+ newyork   |   8 | LA Fabrication     | CA
+(8 rows)
+
+=== Global query (transparency lecture): customer, part, qty for Maryland manufacturers
+       cname       |    pname    | qty 
+-------------------+-------------+-----
+ Albany Builders   | widget      |  60
+ Annapolis Marine  | widget      |  15
+ Chesapeake Supply | thingamabob |  20
+ Chesapeake Supply | widget      | 100
+ Springfield Works | thingamabob |  10
+(5 rows)
+
+=== Cross-site check: total quantity ordered per site
+   site    | sum 
+-----------+-----
+ baltimore | 771
+ newyork   | 431
+(2 rows)
+
+=== Plan of the global query: note the Foreign Scan nodes, one per site
+                      QUERY PLAN                       
+-------------------------------------------------------
+ Hash Join
+   Hash Cond: (orders.cno = customer.cno)
+   ->  Append
+         ->  Foreign Scan on orders
+         ->  Foreign Scan on orders orders_1
+   ->  Hash
+         ->  Append
+               ->  Foreign Scan on customer
+               ->  Foreign Scan on customer customer_1
+(9 rows)
+
+=== Locality of reference: New York reads Maryland customers from its LOCAL replica
+ cno |       cname       
+-----+-------------------
+   1 | Chesapeake Supply
+   2 | Annapolis Marine
+(2 rows)
+
+
+Done. Now connect to the global database:
+  docker exec -it ce502-postgres psql -U postgres -d ddb_global

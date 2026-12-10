@@ -1,0 +1,113 @@
+--- 1. σ cost > 10 (PART)
+ pno |   pname    |    manufacturer    | cost  
+-----+------------+--------------------+-------
+  13 | tool chest | XYZ Enterprises    | 15.00
+  16 | sensor     | Pacific Components | 22.00
+  17 | controller | Pacific Components | 48.00
+(3 rows)
+
+--- 2. π cname, state (CUSTOMER)
+        cname        | state 
+---------------------+-------
+ Albany Builders     | NY
+ Annapolis Marine    | MD
+ Chesapeake Supply   | MD
+ Golden Gate Labs    | CA
+ Hudson Hardware     | NY
+ Inner Harbor Bakery | MD
+ LA Fabrication      | CA
+ Springfield Works   | IL
+ Windy City Repairs  | IL
+(9 rows)
+
+--- 3. π pname (σ manufacturer = 'Acme Inc.' (PART))
+    pname    
+-------------
+ thingamabob
+ widget
+(2 rows)
+
+--- 4. π cno (CUSTOMER) − π cno (ORDERS)        (check: exactly one row)
+ cno 
+-----
+   9
+(1 row)
+
+--- 5. π pname (PART ⋈ σ state = 'CA' (MANUFACTURER))
+   pname    
+------------
+ controller
+ sensor
+(2 rows)
+
+--- 6. algebra: π cname (σ state = 'MD' ∨ state = 'NY' (CUSTOMER))
+        cname        
+---------------------
+ Chesapeake Supply
+ Annapolis Marine
+ Hudson Hardware
+ Albany Builders
+ Inner Harbor Bakery
+(5 rows)
+
+--- 7. algebra: π pno (σ qty >= 100 (ORDERS)) ∩ π pno (σ cost < 5 (PART))
+ pno 
+-----
+  15
+  10
+  14
+(3 rows)
+
+--- 8. algebra: π cname, pname, qty (CUSTOMER ⋈ ORDERS ⋈ PART)
+       cname        |    pname    | qty 
+--------------------+-------------+-----
+ Chesapeake Supply  | widget      | 100
+ Chesapeake Supply  | thingamabob |  20
+ Annapolis Marine   | widget      |  15
+ Annapolis Marine   | sensor      |   2
+ Hudson Hardware    | doodad      |  40
+ Hudson Hardware    | tool chest  |   3
+ Albany Builders    | widget      |  60
+ Albany Builders    | gear        | 200
+ Windy City Repairs | gear        | 500
+ Windy City Repairs | sprocket    | 120
+ Springfield Works  | thingamabob |  10
+ Springfield Works  | controller  |   4
+ Golden Gate Labs   | sensor      |  30
+ Golden Gate Labs   | controller  |  12
+ LA Fabrication     | tool chest  |   6
+ LA Fabrication     | sprocket    |  80
+(16 rows)
+
+--- 9. algebra: π cname, manufacturer (CUSTOMER ⋈ CUSTOMER.state = MANUFACTURER.state MANUFACTURER)
+        cname        |    manufacturer    
+---------------------+--------------------
+ Inner Harbor Bakery | Acme Inc.
+ Annapolis Marine    | Acme Inc.
+ Chesapeake Supply   | Acme Inc.
+ Albany Builders     | XYZ Enterprises
+ Hudson Hardware     | XYZ Enterprises
+ Springfield Works   | Prairie Tools
+ Windy City Repairs  | Prairie Tools
+ LA Fabrication      | Pacific Components
+ Golden Gate Labs    | Pacific Components
+(9 rows)
+
+--- 10. customer name, part name and quantity for parts made by manufacturers in Maryland
+       cname       |    pname    | qty 
+-------------------+-------------+-----
+ Albany Builders   | widget      |  60
+ Annapolis Marine  | widget      |  15
+ Chesapeake Supply | thingamabob |  20
+ Chesapeake Supply | widget      | 100
+ Springfield Works | thingamabob |  10
+(5 rows)
+
+--- 10 (wrong, for comparison). NATURAL JOIN over all four tables also equates customer.state = manufacturer.state
+       cname       |    pname    | qty 
+-------------------+-------------+-----
+ Annapolis Marine  | widget      |  15
+ Chesapeake Supply | thingamabob |  20
+ Chesapeake Supply | widget      | 100
+(3 rows)
+
