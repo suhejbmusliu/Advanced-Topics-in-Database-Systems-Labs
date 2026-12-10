@@ -1,0 +1,32 @@
+$ 06_pitr_restore.sh "2026-12-10 20:46:10 UTC"
+== 1. Copy the base backup into a new data directory: /backup/pitr ==
+== 2. Recovery settings (added to postgresql.auto.conf) ==
+# --- CE 502 point-in-time recovery ---
+restore_command = 'cp /archive/%f %p'
+recovery_target_time = '2026-12-10 20:46:10 UTC'
+recovery_target_action = 'promote'
+port = 5434
+archive_mode = off
+== 3. Start the second server and let it replay the archived WAL ==
+Recovery time (start + replay): 3.997 s
+
+== 4. Recovery messages from the server log ==
+[690] LOG:  starting point-in-time recovery to 2026-12-10 20:46:10+00
+[690] LOG:  restored log file "000000010000000000000006" from archive
+[690] LOG:  restored log file "000000010000000000000007" from archive
+[690] LOG:  restored log file "000000010000000000000008" from archive
+[690] LOG:  recovery stopping before commit of transaction 4846, time 2026-12-10 20:46:12.779836+00
+[690] LOG:  restored log file "000000010000000000000008" from archive
+[690] LOG:  selected new timeline ID: 2
+[690] LOG:  archive recovery complete
+
+== 5. Is the table back? ==
+ orders | newest_order | total_amount 
+--------+--------------+--------------
+  50003 |        50003 |  12630949.02
+(1 row)
+
+Compare with the live server, where orders no longer exists:
+f
+
+When you have finished: bash /kit/labs/week02/scripts/07_cleanup_pitr.sh

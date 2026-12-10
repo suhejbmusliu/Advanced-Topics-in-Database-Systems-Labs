@@ -11,5 +11,6 @@ Every week folder contains:
 | Week | Practice | Report |
 |---|---|---|
 | 1 | Inside the WAL: log volume, pg_waldump, full-page images, ROLLBACK | [week01/report.md](week01/report.md) |
+| 2 | Backup & recovery: pg_dump/pg_restore, RTO/RPO, runbook, point-in-time recovery | [week02/report.md](week02/report.md) · [runbook](week02/runbook.md) |
 
 All labs ran against the course container `ce502/postgres:16` (PostgreSQL 16.10), started with `docker compose up -d --build` from the course kit.

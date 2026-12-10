@@ -1,0 +1,19 @@
+== The 3 orders written AFTER the base backup, on the recovered server (port 5434)
+  id   | customer_id | amount |          created_at           
+-------+-------------+--------+-------------------------------
+ 50001 |           1 | 111.11 | 2026-12-10 20:46:08.714371+00
+ 50002 |           2 | 222.22 | 2026-12-10 20:46:08.714371+00
+ 50003 |           3 | 333.33 | 2026-12-10 20:46:08.714371+00
+(3 rows)
+
+ timeline_id | pg_is_in_recovery 
+-------------+-------------------
+           2 | f
+(1 row)
+
+== Are they in the nightly-style dump? (shop_restored = restore of /backup/shop.dump)
+ orders_after_50000 
+--------------------
+                  0
+(1 row)
+

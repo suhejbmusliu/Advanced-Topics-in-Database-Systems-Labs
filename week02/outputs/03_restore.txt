@@ -1,0 +1,11 @@
+== Step 3: create an empty database to restore into ==
+NOTICE:  database "shop_restored" does not exist, skipping
+== Step 4: restore and time it (this time is your measured RTO) ==
+Restore time: 0.160 s
+
+== Compare the damaged database with the restored copy ==
+shop            orders: 25000   total amount: 6330127.88
+shop_restored   orders: 50000   total amount: 12630282.36
+
+Restored into shop_restored, NOT over shop. Check it first; then switch the application,
+or copy back only the missing rows (see the README, step 5).

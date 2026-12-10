@@ -1,0 +1,26 @@
+== WAL archiving settings (already switched on in the course container) ==
+      name       |                  setting                   
+-----------------+--------------------------------------------
+ archive_command | test ! -f /archive/%f && cp %p /archive/%f
+ archive_mode    | on
+ wal_level       | replica
+(3 rows)
+
+== Base backup: pg_basebackup -D /backup/base -Fp -X stream -c fast -P ==
+waiting for checkpoint
+   65/65210 kB (0%), 0/1 tablespace
+65220/65220 kB (100%), 0/1 tablespace
+65220/65220 kB (100%), 1/1 tablespace
+Base backup finished at: 2026-12-10 20:46:06 UTC
+Base backup size: 80M
+
+== Verify the backup against its manifest ==
+backup successfully verified
+
+== Make sure WAL keeps flowing into the archive ==
+ archived_count |    last_archived_wal     | failed_count 
+----------------+--------------------------+--------------
+              8 | 000000010000000000000007 |            0
+(1 row)
+
+Archived WAL files in /archive: 8

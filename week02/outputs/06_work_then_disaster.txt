@@ -1,0 +1,32 @@
+INSERT 0 3
+ orders_now | newest_order 
+------------+--------------
+      50003 |        50003
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+
+>>> RECOVERY TARGET TIME (copy this exactly): 2026-12-10 20:46:10 UTC
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+DROP TABLE
+orders has been dropped.
+ pg_switch_wal 
+---------------
+ 0/800E708
+(1 row)
+
+ pg_sleep 
+----------
+ 
+(1 row)
+
+Next: bash /kit/labs/week02/scripts/06_pitr_restore.sh "<target time>"

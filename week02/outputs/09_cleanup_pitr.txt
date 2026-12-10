@@ -1,0 +1,4 @@
+waiting for server to shut down.... done
+server stopped
+Removed /backup/pitr. The base backup in /backup/base and the WAL archive are kept.
+To start Practice 2 again from the beginning: run sql/00_create_shop.sql.

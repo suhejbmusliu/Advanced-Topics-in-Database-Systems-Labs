@@ -1,0 +1,23 @@
+== Database before the backup ==
+ orders | total_amount 
+--------+--------------
+  50000 |  12630282.36
+(1 row)
+
+== Taking the backup: pg_dump -Fc shop > /backup/shop.dump ==
+Backup time: 0.152 s
+Backup finished at: 2026-12-10 20:45:52 UTC   <- write this down (it decides your RPO)
+Dump file size: 539K
+
+== What is inside a custom-format dump? (first lines of its table of contents) ==
+215; 1259 16452 TABLE public customers postgres
+217; 1259 16460 TABLE public orders postgres
+216; 1259 16459 SEQUENCE public orders_id_seq postgres
+3366; 0 0 SEQUENCE OWNED BY public orders_id_seq postgres
+3207; 2604 16463 DEFAULT public orders id postgres
+3357; 0 16452 TABLE DATA public customers postgres
+3359; 0 16460 TABLE DATA public orders postgres
+3367; 0 0 SEQUENCE SET public orders_id_seq postgres
+3210; 2606 16458 CONSTRAINT public customers customers_pkey postgres
+3212; 2606 16466 CONSTRAINT public orders orders_pkey postgres
+3213; 2606 16467 FK CONSTRAINT public orders orders_customer_id_fkey postgres

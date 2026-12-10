@@ -1,0 +1,11 @@
+CREATE EXTENSION
+BEGIN
+INSERT 0 25000
+ orders_after_repair | total_amount 
+---------------------+--------------
+               50000 |  12630282.36
+(1 row)
+
+COMMIT
+Any order created AFTER the backup and then deleted could not be recovered this way:
+a nightly logical backup has an RPO of up to 24 hours. Part B removes this gap.

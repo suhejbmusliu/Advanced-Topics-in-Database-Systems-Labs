@@ -1,0 +1,12 @@
+ orders_before 
+---------------
+         50000
+(1 row)
+
+DELETE 25000
+ orders_after 
+--------------
+        25000
+(1 row)
+
+Half of the orders are gone, and the DELETE was committed (autocommit). Now restore.

@@ -1,0 +1,22 @@
+psql:/kit/labs/week02/sql/00_create_shop.sql:6: NOTICE:  database "shop_restored" does not exist, skipping
+DROP DATABASE
+DROP DATABASE
+psql:/kit/labs/week02/sql/00_create_shop.sql:7: NOTICE:  database "shop" does not exist, skipping
+CREATE DATABASE
+You are now connected to database "shop" as user "postgres".
+CREATE TABLE
+CREATE TABLE
+ setseed 
+---------
+ 
+(1 row)
+
+INSERT 0 5000
+INSERT 0 50000
+ANALYZE
+shop is ready:
+ customers | orders | total_amount | database_size 
+-----------+--------+--------------+---------------
+      5000 |  50000 |  12630282.36 | 11 MB
+(1 row)
+
