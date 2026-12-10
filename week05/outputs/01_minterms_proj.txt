@@ -1,0 +1,30 @@
+4 simple predicates -> 16 minterms before elimination
+
+  drop  loc='Montreal' ∧ loc='New York' ∧ loc='Paris' ∧ budget<=200000
+  drop  loc='Montreal' ∧ loc='New York' ∧ loc='Paris' ∧ ¬(budget<=200000)
+  drop  loc='Montreal' ∧ loc='New York' ∧ ¬(loc='Paris') ∧ budget<=200000
+  drop  loc='Montreal' ∧ loc='New York' ∧ ¬(loc='Paris') ∧ ¬(budget<=200000)
+  drop  loc='Montreal' ∧ ¬(loc='New York') ∧ loc='Paris' ∧ budget<=200000
+  drop  loc='Montreal' ∧ ¬(loc='New York') ∧ loc='Paris' ∧ ¬(budget<=200000)
+  keep  loc='Montreal' ∧ ¬(loc='New York') ∧ ¬(loc='Paris') ∧ budget<=200000
+  keep  loc='Montreal' ∧ ¬(loc='New York') ∧ ¬(loc='Paris') ∧ ¬(budget<=200000)
+  drop  ¬(loc='Montreal') ∧ loc='New York' ∧ loc='Paris' ∧ budget<=200000
+  drop  ¬(loc='Montreal') ∧ loc='New York' ∧ loc='Paris' ∧ ¬(budget<=200000)
+  keep  ¬(loc='Montreal') ∧ loc='New York' ∧ ¬(loc='Paris') ∧ budget<=200000
+  keep  ¬(loc='Montreal') ∧ loc='New York' ∧ ¬(loc='Paris') ∧ ¬(budget<=200000)
+  keep  ¬(loc='Montreal') ∧ ¬(loc='New York') ∧ loc='Paris' ∧ budget<=200000
+  keep  ¬(loc='Montreal') ∧ ¬(loc='New York') ∧ loc='Paris' ∧ ¬(budget<=200000)
+  drop  ¬(loc='Montreal') ∧ ¬(loc='New York') ∧ ¬(loc='Paris') ∧ budget<=200000
+  drop  ¬(loc='Montreal') ∧ ¬(loc='New York') ∧ ¬(loc='Paris') ∧ ¬(budget<=200000)
+
+6 minterms remain -> 6 fragments
+
+  PROJ1: loc='Montreal' ∧ ¬(loc='New York') ∧ ¬(loc='Paris') ∧ budget<=200000 rows: P1
+  PROJ2: loc='Montreal' ∧ ¬(loc='New York') ∧ ¬(loc='Paris') ∧ ¬(budget<=200000) rows: P6
+  PROJ3: ¬(loc='Montreal') ∧ loc='New York' ∧ ¬(loc='Paris') ∧ budget<=200000 rows: P2
+  PROJ4: ¬(loc='Montreal') ∧ loc='New York' ∧ ¬(loc='Paris') ∧ ¬(budget<=200000) rows: P3
+  PROJ5: ¬(loc='Montreal') ∧ ¬(loc='New York') ∧ loc='Paris' ∧ budget<=200000 rows: P5
+  PROJ6: ¬(loc='Montreal') ∧ ¬(loc='New York') ∧ loc='Paris' ∧ ¬(budget<=200000) rows: P4
+
+Completeness: OK
+Disjointness: OK

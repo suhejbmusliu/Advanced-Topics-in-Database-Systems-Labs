@@ -14,5 +14,6 @@ Every week folder contains:
 | 2 | Backup & recovery: pg_dump/pg_restore, RTO/RPO, runbook, point-in-time recovery | [week02/report.md](week02/report.md) · [runbook](week02/runbook.md) |
 | 3 | Concurrency: deadlock, non-repeatable read, lost update, phantom, write skew; lost update in Python | [week03/report.md](week03/report.md) |
 | 4 | Distributed DB: relational algebra ↔ SQL, two sites with postgres_fdw, A/D/H classification | [week04/report.md](week04/report.md) |
+| 5 | Horizontal fragmentation: minterms, LIST/RANGE partitions, derived fragmentation, ASG design | [week05/report.md](week05/report.md) |
 
 All labs ran against the course container `ce502/postgres:16` (PostgreSQL 16.10), started with `docker compose up -d --build` from the course kit.

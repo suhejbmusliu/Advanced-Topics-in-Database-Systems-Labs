@@ -1,0 +1,21 @@
+You are now connected to database "lab" as user "postgres".
+psql:/kit/labs/week05/sql/01_schema.sql:8: NOTICE:  database "week05" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+You are now connected to database "week05" as user "postgres".
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 4
+INSERT 0 8
+INSERT 0 6
+INSERT 0 12
+ tbl  | count 
+------+-------
+ pay  |     4
+ emp  |     8
+ proj |     6
+ asg  |    12
+(4 rows)
+

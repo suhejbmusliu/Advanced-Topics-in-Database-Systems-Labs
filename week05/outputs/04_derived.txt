@@ -1,0 +1,85 @@
+DROP TABLE
+psql:/kit/labs/week05/sql/03_derived.sql:6: NOTICE:  table "pay1" does not exist, skipping
+psql:/kit/labs/week05/sql/03_derived.sql:6: NOTICE:  table "pay2" does not exist, skipping
+psql:/kit/labs/week05/sql/03_derived.sql:6: NOTICE:  table "emp1" does not exist, skipping
+psql:/kit/labs/week05/sql/03_derived.sql:6: NOTICE:  table "emp2" does not exist, skipping
+SELECT 2
+SELECT 2
+SELECT 4
+SELECT 4
+=== Site 1 holds PAY1 and EMP1, site 2 holds PAY2 and EMP2
+  site  | eno |   ename   |    title    |  sal   
+--------+-----+-----------+-------------+--------
+ site 1 | E2  | M. Smith  | Syst. Anal. |  95000
+ site 1 | E4  | J. Miller | Programmer  |  80000
+ site 1 | E5  | B. Casey  | Syst. Anal. |  95000
+ site 1 | E8  | J. Jones  | Syst. Anal. |  95000
+ site 2 | E1  | J. Doe    | Elect. Eng. | 110000
+ site 2 | E3  | A. Lee    | Mech. Eng.  | 105000
+ site 2 | E6  | L. Chu    | Elect. Eng. | 110000
+ site 2 | E7  | R. Davis  | Mech. Eng.  | 105000
+(8 rows)
+
+=== Completeness = referential integrity: every EMP row lands in a fragment (expect 0)
+ emp_without_fragment 
+----------------------
+                    0
+(1 row)
+
+=== Reconstruction: EMP = EMP1 ∪ EMP2 (expect 0 and 0)
+ missing | extra 
+---------+-------
+       0 |     0
+(1 row)
+
+=== Disjointness: no employee in both fragments (expect 0)
+ in_both 
+---------
+       0
+(1 row)
+
+psql:/kit/labs/week05/sql/03_derived.sql:38: NOTICE:  table "pay_part" does not exist, skipping
+psql:/kit/labs/week05/sql/03_derived.sql:38: NOTICE:  table "emp_part" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 4
+INSERT 0 8
+ANALYZE
+ANALYZE
+=== Without partition-wise join: one big join over all partitions
+SET
+                 QUERY PLAN                 
+--------------------------------------------
+ Hash Join
+   Hash Cond: (e.title = p.title)
+   ->  Append
+         ->  Seq Scan on emp_high e_1
+         ->  Seq Scan on emp_low e_2
+   ->  Hash
+         ->  Append
+               ->  Seq Scan on pay_high p_1
+               ->  Seq Scan on pay_low p_2
+(9 rows)
+
+=== With partition-wise join: emp_low ⋈ pay_low and emp_high ⋈ pay_high, appended
+SET
+                 QUERY PLAN                 
+--------------------------------------------
+ Append
+   ->  Hash Join
+         Hash Cond: (e_1.title = p_1.title)
+         ->  Seq Scan on emp_high e_1
+         ->  Hash
+               ->  Seq Scan on pay_high p_1
+   ->  Hash Join
+         Hash Cond: (e_2.title = p_2.title)
+         ->  Seq Scan on emp_low e_2
+         ->  Hash
+               ->  Seq Scan on pay_low p_2
+(11 rows)
+

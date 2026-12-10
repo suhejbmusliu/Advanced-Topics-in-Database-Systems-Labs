@@ -1,0 +1,63 @@
+psql:/kit/labs/week05/sql/02_primary.sql:7: NOTICE:  table "proj_part" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 6
+=== 1. Where did each row go?
+ fragment | pno |       pname       | budget |   loc    
+----------+-----+-------------------+--------+----------
+ proj1    | P1  | Instrumentation   | 150000 | Montreal
+ proj2    | P6  | Cloud Migration   | 400000 | Montreal
+ proj3    | P2  | Database Develop. | 135000 | New York
+ proj4    | P3  | CAD/CAM           | 250000 | New York
+ proj5    | P5  | Analytics         | 180000 | Paris
+ proj6    | P4  | Maintenance       | 310000 | Paris
+(6 rows)
+
+=== 2. Completeness: every current row has a fragment (counts must match)
+ original | fragmented 
+----------+------------
+        6 |          6
+(1 row)
+
+=== 2b. Completeness for FUTURE rows: a project in Tokyo has no fragment yet
+    -> fails: the predicate set is not complete for loc = Tokyo. Fix with a DEFAULT partition:
+psql:/kit/labs/week05/sql/02_primary.sql:34: ERROR:  no partition of relation "proj_part" found for row
+DETAIL:  Partition key of the failing row contains (loc) = (Tokyo).
+CREATE TABLE
+INSERT 0 1
+  fragment  | pno |  loc  
+------------+-----+-------
+ proj_other | P7  | Tokyo
+(1 row)
+
+DELETE 1
+DROP TABLE
+    (proj_other was dropped again: repeat the Tokyo insert yourself, then fix it - see the README)
+=== 3. Reconstruction: PROJ = PROJ1 ∪ … ∪ PROJ6 (both differences must be empty)
+           check           | count 
+---------------------------+-------
+ in proj, not in fragments |     0
+ in fragments, not in proj |     0
+(2 rows)
+
+=== 4. Disjointness: no project appears in two fragments (expect 0 rows)
+ pno | fragments 
+-----+-----------
+(0 rows)
+
+=== 5. Partition pruning: a query for cheap Paris projects reads only PROJ5
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Seq Scan on proj5 proj_part
+   Filter: ((budget <= 200000) AND (loc = 'Paris'::text))
+(2 rows)
+

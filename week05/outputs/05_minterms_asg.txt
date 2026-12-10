@@ -1,0 +1,16 @@
+2 simple predicates -> 4 minterms before elimination
+
+  keep  dur>=24 ∧ resp='Manager'
+  keep  dur>=24 ∧ ¬(resp='Manager')
+  keep  ¬(dur>=24) ∧ resp='Manager'
+  keep  ¬(dur>=24) ∧ ¬(resp='Manager')
+
+4 minterms remain -> 4 fragments
+
+  m1: dur>=24 ∧ resp='Manager'                      rows: E5-P2, E6-P4, E8-P3
+  m2: dur>=24 ∧ ¬(resp='Manager')                   rows: E2-P1, E3-P4, E7-P3
+  m3: ¬(dur>=24) ∧ resp='Manager'                   rows: E1-P1
+  m4: ¬(dur>=24) ∧ ¬(resp='Manager')                rows: E2-P2, E3-P3, E4-P2, E1-P6, E5-P5
+
+Completeness: OK
+Disjointness: OK

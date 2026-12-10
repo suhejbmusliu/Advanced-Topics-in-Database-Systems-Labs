@@ -1,0 +1,77 @@
+psql:/kit/labs/week05/my_asg.sql:13: NOTICE:  table "asg_part" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+INSERT 0 12
+=== Where did each assignment go?
+   fragment    | eno | pno |    resp    | dur 
+---------------+-----+-----+------------+-----
+ asg_mgr_short | E1  | P1  | Manager    |  12
+ asg_mgr_long  | E5  | P2  | Manager    |  24
+ asg_mgr_long  | E6  | P4  | Manager    |  48
+ asg_mgr_long  | E8  | P3  | Manager    |  40
+ asg_oth_short | E1  | P6  | Engineer   |  20
+ asg_oth_short | E2  | P2  | Analyst    |   6
+ asg_oth_short | E3  | P3  | Consultant |  10
+ asg_oth_short | E4  | P2  | Programmer |  18
+ asg_oth_short | E5  | P5  | Analyst    |  15
+ asg_oth_long  | E2  | P1  | Analyst    |  24
+ asg_oth_long  | E3  | P4  | Engineer   |  48
+ asg_oth_long  | E7  | P3  | Engineer   |  36
+(12 rows)
+
+=== Rows per fragment
+   fragment    | count 
+---------------+-------
+ asg_mgr_short |     1
+ asg_mgr_long  |     3
+ asg_oth_short |     5
+ asg_oth_long  |     3
+(4 rows)
+
+=== Reconstruction: both differences must be 0
+ missing | extra 
+---------+-------
+       0 |     0
+(1 row)
+
+=== Disjointness: expect 0 rows
+ eno | pno | count 
+-----+-----+-------
+(0 rows)
+
+=== Completeness for future rows: a new responsibility and a 0-month assignment still find a fragment
+BEGIN
+INSERT 0 2
+   fragment    | eno | pno |  resp   | dur 
+---------------+-----+-----+---------+-----
+ asg_mgr_long  | E7  | P6  | Manager |  60
+ asg_oth_short | E4  | P5  | Tester  |   0
+(2 rows)
+
+ROLLBACK
+=== Pruning: HR reads long assignments -> only the two "long" fragments are scanned
+                QUERY PLAN                 
+-------------------------------------------
+ Append
+   ->  Seq Scan on asg_mgr_long asg_part_1
+         Filter: (dur >= 24)
+   ->  Seq Scan on asg_oth_long asg_part_2
+         Filter: (dur >= 24)
+(5 rows)
+
+=== Pruning: the project office reads managers -> only the two manager fragments are scanned
+                 QUERY PLAN                 
+--------------------------------------------
+ Append
+   ->  Seq Scan on asg_mgr_short asg_part_1
+         Filter: (resp = 'Manager'::text)
+   ->  Seq Scan on asg_mgr_long asg_part_2
+         Filter: (resp = 'Manager'::text)
+(5 rows)
+

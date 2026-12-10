@@ -1,0 +1,31 @@
+SELECT tableoid::regclass, pno FROM proj_part;
+ tableoid | pno 
+----------+-----
+ proj1    | P1
+ proj2    | P6
+ proj3    | P2
+ proj4    | P3
+ proj5    | P5
+ proj6    | P4
+(6 rows)
+
+INSERT INTO proj_part VALUES ('P7', 'Robotics', 90000, 'Tokyo');
+CREATE TABLE proj_other PARTITION OF proj_part DEFAULT;
+ERROR:  no partition of relation "proj_part" found for row
+DETAIL:  Partition key of the failing row contains (loc) = (Tokyo).
+CREATE TABLE
+INSERT INTO proj_part VALUES ('P7', 'Robotics', 90000, 'Tokyo');
+INSERT 0 1
+SELECT tableoid::regclass, pno, loc FROM proj_part WHERE pno = 'P7';
+  tableoid  | pno |  loc  
+------------+-----+-------
+ proj_other | P7  | Tokyo
+(1 row)
+
+EXPLAIN SELECT * FROM proj_part WHERE loc = 'Paris' AND budget <= 200000;
+                            QUERY PLAN                            
+------------------------------------------------------------------
+ Seq Scan on proj5 proj_part  (cost=0.00..19.45 rows=1 width=100)
+   Filter: ((budget <= 200000) AND (loc = 'Paris'::text))
+(2 rows)
+

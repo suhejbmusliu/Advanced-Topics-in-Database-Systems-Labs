@@ -1,0 +1,43 @@
+SELECT * FROM emp1;
+ eno |   ename   |    title    
+-----+-----------+-------------
+ E2  | M. Smith  | Syst. Anal.
+ E4  | J. Miller | Programmer
+ E5  | B. Casey  | Syst. Anal.
+ E8  | J. Jones  | Syst. Anal.
+(4 rows)
+
+SET enable_partitionwise_join = off;
+SET
+EXPLAIN SELECT ename, sal FROM emp_part JOIN pay_part USING (title);
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Hash Join  (cost=2.11..4.34 rows=8 width=12)
+   Hash Cond: (emp_part.title = pay_part.title)
+   ->  Append  (cost=0.00..2.12 rows=8 width=19)
+         ->  Seq Scan on emp_high emp_part_1  (cost=0.00..1.04 rows=4 width=18)
+         ->  Seq Scan on emp_low emp_part_2  (cost=0.00..1.04 rows=4 width=20)
+   ->  Hash  (cost=2.06..2.06 rows=4 width=15)
+         ->  Append  (cost=0.00..2.06 rows=4 width=15)
+               ->  Seq Scan on pay_high pay_part_1  (cost=0.00..1.02 rows=2 width=15)
+               ->  Seq Scan on pay_low pay_part_2  (cost=0.00..1.02 rows=2 width=15)
+(9 rows)
+
+SET enable_partitionwise_join = on;
+SET
+EXPLAIN SELECT ename, sal FROM emp_part JOIN pay_part USING (title);
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Append  (cost=1.04..4.32 rows=8 width=12)
+   ->  Hash Join  (cost=1.04..2.14 rows=4 width=12)
+         Hash Cond: (emp_part_1.title = pay_part_1.title)
+         ->  Seq Scan on emp_high emp_part_1  (cost=0.00..1.04 rows=4 width=18)
+         ->  Hash  (cost=1.02..1.02 rows=2 width=15)
+               ->  Seq Scan on pay_high pay_part_1  (cost=0.00..1.02 rows=2 width=15)
+   ->  Hash Join  (cost=1.04..2.14 rows=4 width=12)
+         Hash Cond: (emp_part_2.title = pay_part_2.title)
+         ->  Seq Scan on emp_low emp_part_2  (cost=0.00..1.04 rows=4 width=20)
+         ->  Hash  (cost=1.02..1.02 rows=2 width=15)
+               ->  Seq Scan on pay_low pay_part_2  (cost=0.00..1.02 rows=2 width=15)
+(11 rows)
+
