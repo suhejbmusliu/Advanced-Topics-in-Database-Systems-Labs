@@ -1,0 +1,73 @@
+Timing is on.
+SELECT date_trunc('month', tpep_pickup_datetime) AS month, count(*) AS trips, round(sum(total_amount)) AS revenue FROM trips GROUP BY 1 ORDER BY 1;
+        month        | trips  | revenue  
+---------------------+--------+----------
+ 2024-01-01 00:00:00 | 333840 | 11019548
+ 2024-02-01 00:00:00 | 333057 | 10980858
+ 2024-03-01 00:00:00 | 333103 | 10986743
+(3 rows)
+
+Time: 331.740 ms
+SELECT date_trunc('month', tpep_pickup_datetime) AS month, count(*) AS trips, round(sum(total_amount)) AS revenue FROM trips GROUP BY 1 ORDER BY 1;
+        month        | trips  | revenue  
+---------------------+--------+----------
+ 2024-01-01 00:00:00 | 333840 | 11019548
+ 2024-02-01 00:00:00 | 333057 | 10980858
+ 2024-03-01 00:00:00 | 333103 | 10986743
+(3 rows)
+
+Time: 355.492 ms
+CREATE INDEX ON trips (tpep_pickup_datetime);
+CREATE INDEX
+Time: 552.743 ms
+SELECT date_trunc('month', tpep_pickup_datetime) AS month, count(*) AS trips, round(sum(total_amount)) AS revenue FROM trips GROUP BY 1 ORDER BY 1;
+        month        | trips  | revenue  
+---------------------+--------+----------
+ 2024-01-01 00:00:00 | 333840 | 11019548
+ 2024-02-01 00:00:00 | 333057 | 10980858
+ 2024-03-01 00:00:00 | 333103 | 10986743
+(3 rows)
+
+Time: 290.687 ms
+SELECT date_trunc('month', tpep_pickup_datetime) AS month, count(*) AS trips, round(sum(total_amount)) AS revenue FROM trips GROUP BY 1 ORDER BY 1;
+        month        | trips  | revenue  
+---------------------+--------+----------
+ 2024-01-01 00:00:00 | 333840 | 11019548
+ 2024-02-01 00:00:00 | 333057 | 10980858
+ 2024-03-01 00:00:00 | 333103 | 10986743
+(3 rows)
+
+Time: 460.213 ms
+EXPLAIN (COSTS OFF) SELECT date_trunc('month', tpep_pickup_datetime) AS month, count(*) AS trips, round(sum(total_amount)) AS revenue FROM trips GROUP BY 1 ORDER BY 1;
+                             QUERY PLAN                              
+---------------------------------------------------------------------
+ GroupAggregate
+   Group Key: (date_trunc('month'::text, tpep_pickup_datetime))
+   ->  Sort
+         Sort Key: (date_trunc('month'::text, tpep_pickup_datetime))
+         ->  Seq Scan on trips
+(5 rows)
+
+Time: 38.471 ms
+VACUUM ANALYZE trips;
+VACUUM
+Time: 159.346 ms
+EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF) SELECT count(*) FROM trips WHERE tpep_pickup_datetime >= '2024-01-15 08:00' AND tpep_pickup_datetime < '2024-01-15 09:00';
+                                                                                     QUERY PLAN                                                                                     
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1 loops=1)
+   ->  Index Only Scan using trips_tpep_pickup_datetime_idx on trips (actual rows=480 loops=1)
+         Index Cond: ((tpep_pickup_datetime >= '2024-01-15 08:00:00'::timestamp without time zone) AND (tpep_pickup_datetime < '2024-01-15 09:00:00'::timestamp without time zone))
+         Heap Fetches: 0
+ Planning Time: 0.222 ms
+ Execution Time: 0.185 ms
+(6 rows)
+
+Time: 1.359 ms
+SELECT pg_size_pretty(pg_relation_size('trips')) AS table_size, pg_size_pretty(pg_indexes_size('trips')) AS index_size;
+ table_size | index_size 
+------------+------------
+ 166 MB     | 21 MB
+(1 row)
+
+Time: 1.087 ms

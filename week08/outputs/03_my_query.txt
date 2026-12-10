@@ -1,0 +1,18 @@
+┌───────────────┬──────────┬─────────┬───────────┬──────────────────┬───────────────────┐
+│    Borough    │ day_type │  trips  │ avg_miles │ revenue_per_mile │ pct_over_20_miles │
+│    varchar    │ varchar  │  int64  │  double   │      double      │      double       │
+├───────────────┼──────────┼─────────┼───────────┼──────────────────┼───────────────────┤
+│ Staten Island │ weekend  │   19444 │       2.5 │            11.47 │              0.14 │
+│ Brooklyn      │ weekend  │   38227 │      2.51 │            11.46 │              0.13 │
+│ Staten Island │ weekday  │   48061 │       2.5 │            11.45 │              0.16 │
+│ Manhattan     │ weekday  │ 2696711 │      2.51 │            11.44 │              0.14 │
+│ Manhattan     │ weekend  │ 1078289 │      2.51 │            11.44 │              0.14 │
+│ Bronx         │ weekday  │   72554 │      2.52 │            11.42 │              0.15 │
+│ Bronx         │ weekend  │   28704 │      2.52 │            11.41 │              0.11 │
+│ Brooklyn      │ weekday  │   95967 │      2.53 │             11.4 │              0.13 │
+│ Queens        │ weekend  │  188921 │      8.34 │             7.39 │               7.2 │
+│ Queens        │ weekday  │  474217 │      8.32 │             7.38 │              7.25 │
+└───────────────┴──────────┴─────────┴───────────┴──────────────────┴───────────────────┘
+  10 rows                                                                     6 columns
+
+(0.23 s)

@@ -1,0 +1,11 @@
+158 events over 5 minutes
+
+minute  batch count  answer at (s)  stream count  answer at (s)
+     0           29          299.7            29           63.1
+     1           40          299.7            40          121.9
+     2           29          299.7            29          180.7
+     3           28          299.7            28          241.8
+     4           32          299.7            32          299.7
+
+Same counts. The stream answers minute 0 about 60 s after it starts;
+the batch job answers everything only after the last event (~300 s).

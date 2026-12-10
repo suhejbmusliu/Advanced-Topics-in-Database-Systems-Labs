@@ -1,0 +1,39 @@
+┌───────────────────────┬─────────────┬─────────┬─────────┬─────────┬─────────┐
+│      column_name      │ column_type │  null   │   key   │ default │  extra  │
+│        varchar        │   varchar   │ varchar │ varchar │ varchar │ varchar │
+├───────────────────────┼─────────────┼─────────┼─────────┼─────────┼─────────┤
+│ VendorID              │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ tpep_pickup_datetime  │ TIMESTAMP   │ YES     │ NULL    │ NULL    │ NULL    │
+│ tpep_dropoff_datetime │ TIMESTAMP   │ YES     │ NULL    │ NULL    │ NULL    │
+│ passenger_count       │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ trip_distance         │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ RatecodeID            │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ store_and_fwd_flag    │ VARCHAR     │ YES     │ NULL    │ NULL    │ NULL    │
+│ PULocationID          │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ DOLocationID          │ INTEGER     │ YES     │ NULL    │ NULL    │ NULL    │
+│ payment_type          │ BIGINT      │ YES     │ NULL    │ NULL    │ NULL    │
+│ fare_amount           │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ extra                 │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ mta_tax               │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ tip_amount            │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ tolls_amount          │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ improvement_surcharge │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ congestion_surcharge  │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ Airport_fee           │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+│ total_amount          │ DOUBLE      │ YES     │ NULL    │ NULL    │ NULL    │
+└───────────────────────┴─────────────┴─────────┴─────────┴─────────┴─────────┘
+  19 rows                                                           6 columns
+
+┌──────────┬──────────────────────┬───────────────────────┬─────────────────┬───────────────┬────────────┬────────────────────┬───┬─────────┬────────────┬──────────────┬───────────────────────┬──────────────────────┬─────────────┬──────────────┐
+│ VendorID │ tpep_pickup_datetime │ tpep_dropoff_datetime │ passenger_count │ trip_distance │ RatecodeID │ store_and_fwd_flag │ … │ mta_tax │ tip_amount │ tolls_amount │ improvement_surcharge │ congestion_surcharge │ Airport_fee │ total_amount │
+│  int32   │      timestamp       │       timestamp       │     double      │    double     │   double   │      varchar       │ … │ double  │   double   │    double    │        double         │        double        │   double    │    double    │
+├──────────┼──────────────────────┼───────────────────────┼─────────────────┼───────────────┼────────────┼────────────────────┼───┼─────────┼────────────┼──────────────┼───────────────────────┼──────────────────────┼─────────────┼──────────────┤
+│        2 │ 2024-01-01 00:00:01  │ 2024-01-01 01:34:35   │             2.0 │         12.52 │        2.0 │ N                  │ … │     0.5 │        0.0 │         6.94 │                   1.0 │                  2.5 │        1.75 │       114.19 │
+│        1 │ 2024-01-01 00:00:05  │ 2024-01-01 00:19:09   │             6.0 │          2.18 │        1.0 │ N                  │ … │     0.5 │       4.36 │          0.0 │                   1.0 │                  2.5 │         0.0 │        32.66 │
+│        2 │ 2024-01-01 00:00:06  │ 2024-01-01 00:05:59   │             1.0 │          0.53 │        1.0 │ N                  │ … │     0.5 │       1.27 │          0.0 │                   1.0 │                  2.5 │         0.0 │        13.71 │
+│        2 │ 2024-01-01 00:00:07  │ 2024-01-01 00:12:32   │             1.0 │          1.63 │        1.0 │ N                  │ … │     0.5 │       3.15 │          0.0 │                   1.0 │                  2.5 │         0.0 │        25.42 │
+│        2 │ 2024-01-01 00:00:09  │ 2024-01-01 00:54:24   │            NULL │          6.57 │       NULL │ N                  │ … │     0.5 │      11.48 │          0.0 │                   1.0 │                  2.5 │         0.0 │        75.38 │
+└──────────┴──────────────────────┴───────────────────────┴─────────────────┴───────────────┴────────────┴────────────────────┴───┴─────────┴────────────┴──────────────┴───────────────────────┴──────────────────────┴─────────────┴──────────────┘
+  5 rows                                                                                                                                                                                                                      19 columns (14 shown)
+
+file size of 2024-01: 35.0 MB

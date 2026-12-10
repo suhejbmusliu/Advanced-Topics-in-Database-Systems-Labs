@@ -1,0 +1,12 @@
+Sample: 1,000,000 rows. PostgreSQL COPY load: 2.4 s, table size 166 MB. DuckDB load: none (it reads the Parquet files in place).
+
+query                 PostgreSQL (s)  DuckDB (s)   ratio
+Q1 per month                   0.425       0.016   26.1x
+Q2 busiest hours               0.343       0.006   57.1x
+Q3 dirty data                  0.067       0.005   13.0x
+Q4 tip by payment              0.088       0.006   15.1x
+Q5 by borough                  0.066       0.007    9.4x
+Q6 airports                    0.039       0.006    6.9x
+TOTAL                          1.028       0.046   22.4x
+
+The seconds depend on your laptop; explain the RATIO (row store vs column store).

@@ -1,0 +1,44 @@
+Files: data\yellow_tripdata_2024-01.parquet, data\yellow_tripdata_2024-02.parquet, data\yellow_tripdata_2024-03.parquet
+Rows in Parquet files: 4,999,998
+
+== Q1 volume: trips and revenue per month  (0.06 s)
+month | trips | revenue
+2024-01-01 00:00:00 | 1666666 | 55003758.0
+2024-02-01 00:00:00 | 1666666 | 55003269.0
+2024-03-01 00:00:00 | 1666666 | 55001645.0
+
+== Q2 velocity: busiest hours of the day  (0.04 s)
+hour | trips
+18 | 350835
+17 | 350379
+16 | 330718
+15 | 311690
+19 | 310316
+
+== Q3 veracity: how much of the data is dirty?  (0.03 s)
+total | zero_distance | negative_fare | missing_passengers | pct_dirty
+4999998 | 49698 | 20183 | 179062 | 4.98
+
+== Q4 value: average tip % by payment type (clean card/cash trips)  (0.06 s)
+payment | trips | avg_tip_pct
+card | 3884435 | 19.0
+cash | 896192 | 0.0
+dispute/other | 99728 | 0.0
+no charge | 99460 | 0.0
+
+== Q5 variety: join with the zones CSV, trips and average fare by pickup borough  (0.07 s)
+Borough | trips | avg_fare
+Manhattan | 3956703 | 20.49
+Queens | 695004 | 45.77
+Brooklyn | 140735 | 20.58
+Bronx | 106159 | 20.55
+Staten Island | 70736 | 20.47
+Unknown | 7044 | 20.48
+EWR | 3434 | 20.29
+
+== Q6 value: airport pickups (JFK, LaGuardia), distance and fare  (0.05 s)
+Zone | trips | avg_miles | avg_fare
+JFK Airport | 153441 | 15.5 | 77.8
+LaGuardia Airport | 153130 | 15.5 | 77.77
+
+Total DuckDB time for 6 queries: 0.31 s

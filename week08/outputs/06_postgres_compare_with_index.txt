@@ -1,0 +1,12 @@
+Re-using the loaded table (1,000,000 rows). Indexes on trips: trips_tpep_pickup_datetime_idx
+
+query                 PostgreSQL (s)  DuckDB (s)   ratio
+Q1 per month                   0.347       0.011   30.9x
+Q2 busiest hours               0.134       0.003   42.1x
+Q3 dirty data                  0.036       0.003   11.2x
+Q4 tip by payment              0.055       0.006    8.6x
+Q5 by borough                  0.067       0.008    8.6x
+Q6 airports                    0.041       0.005    9.1x
+TOTAL                          0.681       0.036   18.7x
+
+The seconds depend on your laptop; explain the RATIO (row store vs column store).

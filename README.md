@@ -17,5 +17,6 @@ Every week folder contains:
 | 5 | Horizontal fragmentation: minterms, LIST/RANGE partitions, derived fragmentation, ASG design | [week05/report.md](week05/report.md) |
 | 6 | Vertical fragmentation: Bond Energy Algorithm in Python (8/8 tests), STUDENT design, fragments in SQL | [week06/report.md](week06/report.md) |
 | 7 | Data warehousing: star schema, ETL, OLAP (roll-up … CUBE, iceberg), materialised view timing, snowflake | [week07/report.md](week07/report.md) |
+| 8 | Big data: DuckDB on Parquet vs PostgreSQL (row vs column store, index test), 10 V's, pipeline design, batch vs stream | [week08/report.md](week08/report.md) · [worksheet](week08/worksheet.md) |
 
 All labs ran against the course container `ce502/postgres:16` (PostgreSQL 16.10), started with `docker compose up -d --build` from the course kit.

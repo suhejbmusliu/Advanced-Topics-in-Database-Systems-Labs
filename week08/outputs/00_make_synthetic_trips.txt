@@ -1,0 +1,4 @@
+wrote data\yellow_tripdata_2024-01.parquet: 1,666,666 rows
+wrote data\yellow_tripdata_2024-02.parquet: 1,666,666 rows
+wrote data\yellow_tripdata_2024-03.parquet: 1,666,666 rows
+wrote taxi_zone_lookup.csv  (SYNTHETIC data: same schema as NYC TLC, not real trips)
